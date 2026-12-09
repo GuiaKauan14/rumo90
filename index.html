@@ -195,6 +195,26 @@ table.tbl td.num,table.tbl th.num{text-align:right;white-space:nowrap}
 .kv:last-child{border-bottom:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .noscript{padding:20px;text-align:center}
+.mbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.mb-h{display:flex;flex-direction:column;gap:1px;font-size:12px;color:var(--text-2);margin-bottom:4px}
+.mb-h b{color:var(--text);font-weight:700;white-space:nowrap}
+.mb .progress{height:7px}
+.status-line{font-size:13px;border-radius:10px;padding:8px 10px;background:var(--surface-2)}
+.status-line.good{background:var(--good-soft)} .status-line.warn{background:var(--warn-soft)}
+details.meal{border:1px solid var(--border);border-radius:12px;padding:0;margin-top:10px;background:var(--surface)}
+details.meal>summary{display:flex;align-items:center;gap:8px;padding:12px;color:var(--text);font-size:15px;min-height:48px}
+details.meal>summary::before{content:"▸";color:var(--text-2)} details.meal[open]>summary::before{content:"▾"}
+.meal-n{flex:1;font-weight:700} .meal-k{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--surface-2);color:var(--text-2);white-space:nowrap}
+.meal-k.good{background:var(--good-soft);color:var(--good)} .meal-k.warn{background:var(--warn-soft);color:var(--warn)}
+.meal-b{padding:0 12px 12px}
+.fi{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--border);padding:6px 0}
+.fi.bad{background:var(--bad-soft);border-radius:10px;padding:8px;border:0;margin:4px 0}
+.fi .grow{flex:1;min-width:0}
+.fi-main{border:0;background:none;text-align:left;padding:4px 0;display:flex;flex-direction:column;gap:2px;color:var(--text)}
+.mini-x{flex:none;width:34px;height:34px;border:1px solid var(--border);background:var(--surface-2);border-radius:8px;padding:0;color:var(--text-2)}
+.fs-res{max-height:46vh;overflow:auto;border:1px solid var(--border);border-radius:10px}
+.fs-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--border);background:none;padding:10px 12px;color:var(--text)}
+.fs-item:last-child{border-bottom:0}
 </style>
 </head>
 <body>
@@ -217,7 +237,7 @@ table.tbl td.num,table.tbl th.num{text-align:right;white-space:nowrap}
 <script>
 (function () {
 'use strict';
-var APP_VERSION = '1.0.0';
+var APP_VERSION = '1.1.0';
 var BUILD = 'pwa';
 var DEFAULT_PLAN = {"updatedAt": "", "days": {"1": {"nome": "SEGUNDA — EMPURRAR (peito, ombros e tríceps)", "tema": "Disciplina", "cor": "#257de0", "desafio": "Comece no horário marcado, sem negociar com você mesmo. Descanso no cronômetro: quando apitar, você volta para a próxima série, mesmo sem vontade.", "aquec": "2 min de polichinelos; 10 círculos de braço para cada lado; 10 rotações de ombro com os braços estendidos; 1 série de 8 flexões leves nas paralelas, sem mochila.", "ex": [{"id": "flexao-nas-paralelas", "nome": "Flexão nas paralelas", "series": 4, "descanso": 90, "carga": "Mochila com 5 kg", "cargaPadrao": "5 kg", "exec": "1. Paralelas na largura dos ombros, punhos retos.\n2. Corpo em prancha: glúteo e abdômen contraídos.\n3. Desça em 2 a 3 s até o peito passar da linha das mãos, cotovelos a uns 45° do tronco.\n4. Empurre o chão até estender os braços. Inspire na descida, solte o ar na subida.", "erros": "Quadril caindo ou empinado; cotovelos abertos a 90° (força o ombro); descida curta.", "evol": "Fez 4 x 12? Some 2,5 kg na mochila e volte para 8. Não chegou a 8 na 1ª série? Tire peso.", "faixaTexto": "8 a 12", "tipo": "faixa", "min": 8, "max": 12, "unidade": "reps", "sufixo": ""}, {"id": "flexao-pike-nas-paralelas", "nome": "Flexão pike nas paralelas", "series": 3, "descanso": 90, "carga": "Corpo", "cargaPadrao": "corpo", "exec": "1. Mãos nas paralelas, pés afastados, quadril bem alto (corpo em V invertido).\n2. Dobre os cotovelos levando o topo da cabeça um pouco à frente das mãos, formando um triângulo.\n3. Empurre de volta até estender os braços. Pernas o mais retas possível.", "erros": "Baixar o quadril e virar uma flexão comum; cotovelos abrindo para os lados.", "evol": "Fez 3 x 10? Apoie os pés numa cadeira firme, encostada na parede, e volte para 6.", "faixaTexto": "6 a 10", "tipo": "faixa", "min": 6, "max": 10, "unidade": "reps", "sufixo": ""}, {"id": "flexao-com-pes-elevados", "nome": "Flexão com pés elevados", "series": 3, "descanso": 75, "carga": "Corpo", "cargaPadrao": "corpo", "exec": "1. Pés numa cadeira firme encostada na parede, mãos no chão um pouco além da largura dos ombros.\n2. Corpo reto da cabeça aos pés.\n3. Desça até o peito quase tocar o chão e suba em 1 s.", "erros": "Lombar afundando; cadeira solta que pode escorregar.", "evol": "Fez 3 x 12? Use mochila com 5 kg e volte para 8.", "faixaTexto": "8 a 12", "tipo": "faixa", "min": 8, "max": 12, "unidade": "reps", "sufixo": ""}, {"id": "elevacao-lateral", "nome": "Elevação lateral", "series": 4, "descanso": 45, "carga": "1 halter de 5 kg em cada mão", "cargaPadrao": "5 kg", "exec": "1. Em pé, tronco levemente inclinado à frente, cotovelos um pouco dobrados.\n2. Suba os braços para os lados até a altura dos ombros, como se empurrasse as mãos para longe.\n3. Desça em 3 s.", "erros": "Balançar o corpo; subir acima do ombro encolhendo o pescoço.", "evol": "Fez 4 x 20? Desça em 5 s ou faça pausa de 2 s no alto antes de pensar em mais carga.", "faixaTexto": "12 a 20", "tipo": "faixa", "min": 12, "max": 20, "unidade": "reps", "sufixo": ""}, {"id": "triceps-frances-unilateral", "nome": "Tríceps francês unilateral", "series": 3, "descanso": 60, "carga": "1 halter de 5 kg", "cargaPadrao": "5 kg", "exec": "1. Sentado ou em pé, halter acima da cabeça com o braço estendido.\n2. Cotovelo apontado para o teto: desça o halter atrás da cabeça até sentir o tríceps alongar.\n3. Estenda o braço sem mexer o cotovelo. A outra mão pode segurar o cotovelo que trabalha.\nFaça um braço e troque, sem descanso entre eles.", "erros": "Cotovelo abrindo para o lado; arquear a lombar.", "evol": "Fez 3 x 15? Desça em 4 s. Depois, faça com as duas mãos segurando a mochila (8 a 10 kg) pela alça.", "faixaTexto": "10 a 15 cada braço", "tipo": "faixa", "min": 10, "max": 15, "unidade": "reps", "sufixo": "cada braço"}, {"id": "flexao-fechada", "nome": "Flexão fechada", "series": 2, "descanso": 60, "carga": "Corpo", "cargaPadrao": "corpo", "exec": "1. Mãos no chão na largura dos ombros.\n2. Desça com os cotovelos raspando no tronco.\n3. Suba estendendo totalmente os braços.", "erros": "Abrir os cotovelos; perder a prancha no fim da série.", "evol": "Anote o total de repetições e tente superar toda semana. Passou de 25? Use mochila com 5 kg.", "faixaTexto": "Até sobrar 1 (RR 1)", "tipo": "max", "min": null, "max": null, "unidade": "reps", "sufixo": ""}]}, "2": {"nome": "TERÇA — PERNAS (frente) E ABDÔMEN", "tema": "Resistir ao desconforto", "cor": "#00a888", "desafio": "No búlgaro, desça em 3 s em todas as repetições, mesmo quando a perna queimar. Entre as séries, respire só pelo nariz até o coração acalmar.", "aquec": "2 min de polichinelos; 15 agachamentos sem peso; 10 avanços alternados sem peso; 10 balanços de perna para cada lado.", "ex": [{"id": "agachamento-bulgaro", "nome": "Agachamento búlgaro", "series": 4, "descanso": 90, "carga": "1 halter de 5 kg em cada mão", "cargaPadrao": "5 kg", "exec": "1. De costas para uma cadeira firme encostada na parede, peito do pé de trás apoiado no assento.\n2. Pé da frente longe o bastante para a canela ficar quase vertical no fundo.\n3. Desça em 3 s até a coxa da frente ficar paralela ao chão.\n4. Suba empurrando o calcanhar da frente. Faça todas as repetições de uma perna e troque sem descanso.", "erros": "Joelho da frente caindo para dentro; tronco desabando; perna de trás fazendo a força.", "evol": "Fez 4 x 12 nas duas pernas? Coloque a mochila com 5 kg nas costas, além dos halteres, e volte para 8.", "faixaTexto": "8 a 12 cada perna", "tipo": "faixa", "min": 8, "max": 12, "unidade": "reps", "sufixo": "cada perna"}, {"id": "agachamento-com-mochila", "nome": "Agachamento com mochila", "series": 3, "descanso": 90, "carga": "Mochila com 15 kg (anilha + 2 halteres)", "cargaPadrao": "15 kg", "exec": "1. Mochila abraçada à frente do peito.\n2. Pés na largura dos ombros, pontas levemente para fora.\n3. Desça em 3 s o máximo que conseguir com a coluna reta e os calcanhares no chão.\n4. Suba empurrando o chão.", "erros": "Calcanhar saindo do chão; joelhos indo para dentro; arredondar a lombar no fundo.", "evol": "Fez 3 x 20? Some 2 a 3 kg (livros ou garrafas de água: 1 litro = 1 kg) ou faça pausa de 2 s embaixo.", "faixaTexto": "12 a 20", "tipo": "faixa", "min": 12, "max": 20, "unidade": "reps", "sufixo": ""}, {"id": "avanco-para-tras", "nome": "Avanço para trás", "series": 3, "descanso": 60, "carga": "1 halter de 5 kg em cada mão", "cargaPadrao": "5 kg", "exec": "1. Em pé, dê um passo longo para trás.\n2. Desça até o joelho de trás quase tocar o chão, tronco reto.\n3. Empurre o calcanhar da frente para voltar. Faça uma perna e depois a outra.", "erros": "Passo curto (sobrecarrega o joelho); tronco inclinando demais.", "evol": "Fez 3 x 12? Coloque a mochila com 5 kg nas costas, além dos halteres.", "faixaTexto": "10 a 12 cada perna", "tipo": "faixa", "min": 10, "max": 12, "unidade": "reps", "sufixo": "cada perna"}, {"id": "panturrilha-em-uma-perna", "nome": "Panturrilha em uma perna", "series": 3, "descanso": 45, "carga": "1 halter de 5 kg", "cargaPadrao": "5 kg", "exec": "1. Ponta do pé na borda de um degrau; a mão livre apoiada na parede.\n2. Desça o calcanhar o máximo possível.\n3. Suba até a ponta máxima e segure 1 s no alto.", "erros": "Quicar no fundo; fazer meio movimento.", "evol": "Fez 3 x 20? Pausa de 2 s embaixo e no alto. Depois, use a mochila nas costas.", "faixaTexto": "12 a 20 cada perna", "tipo": "faixa", "min": 12, "max": 20, "unidade": "reps", "sufixo": "cada perna"}, {"id": "elevacao-de-joelhos-na-barra", "nome": "Elevação de joelhos na barra", "series": 3, "descanso": 60, "carga": "Corpo", "cargaPadrao": "corpo", "exec": "1. Pendure-se na barra com os ombros ativos (puxados para baixo).\n2. Suba os joelhos até o peito, enrolando o quadril para cima.\n3. Desça em 2 s sem balançar. Se os pés tocam o chão, mantenha os joelhos dobrados o tempo todo.", "erros": "Usar balanço; só levantar as coxas sem enrolar o quadril.", "evol": "Fez 3 x 15? Suba com as pernas estendidas e volte para 8.", "faixaTexto": "8 a 15", "tipo": "faixa", "min": 8, "max": 15, "unidade": "reps", "sufixo": ""}, {"id": "prancha", "nome": "Prancha", "series": 2, "descanso": 45, "carga": "Corpo", "cargaPadrao": "corpo", "exec": "1. Antebraços no chão, cotovelos abaixo dos ombros.\n2. Corpo reto, glúteo e abdômen contraídos, como se puxasse os cotovelos em direção aos pés.\n3. Respire curto e controlado, sem prender o ar.", "erros": "Quadril alto ou caindo; prender a respiração.", "evol": "Fez 2 x 60 s? Coloque a anilha de 5 kg nas costas e volte para 40 s.", "faixaTexto": "40 a 60 s", "tipo": "faixa", "min": 40, "max": 60, "unidade": "s", "sufixo": ""}]}, "3": {"nome": "QUARTA — PUXAR (costas, bíceps e pegada)", "tema": "Persistência", "cor": "#f47230", "desafio": "Na barra, só conta repetição completa: queixo acima da barra e braço estendido embaixo. Repetição roubada não entra no placar.", "aquec": "2 min de polichinelos; 10 círculos de braço para cada lado; 20 s pendurado na barra; 3 barras leves (ou 3 descidas lentas).", "ex": [{"id": "barra-fixa-pronada", "nome": "Barra fixa pronada", "series": 4, "descanso": 120, "carga": "Corpo", "cargaPadrao": "corpo", "exec": "1. Mãos um pouco além da largura dos ombros, palmas para a frente.\n2. Comece com os braços estendidos e os ombros puxados para baixo.\n3. Puxe levando o peito em direção à barra até o queixo passar dela.\n4. Desça em 2 a 3 s até estender totalmente.", "erros": "Meia repetição; chutar as pernas; esticar o queixo para alcançar a barra.", "evol": "Fez 4 x 7? Mochila com 2 a 3 kg e volte para 5. Não chegou a 5? Complete a série subindo com um salto e descendo em 5 s.", "faixaTexto": "5 a 7", "tipo": "faixa", "min": 5, "max": 7, "unidade": "reps", "sufixo": ""}, {"id": "barra-fixa-supinada", "nome": "Barra fixa supinada", "series": 3, "descanso": 90, "carga": "Corpo", "cargaPadrao": "corpo", "exec": "1. Mãos na largura dos ombros, palmas viradas para você.\n2. Braços totalmente estendidos embaixo.\n3. Puxe até o queixo passar da barra, levando os cotovelos para baixo e para trás.\n4. Desça em 3 s.", "erros": "Encurtar a descida; balançar o corpo.", "evol": "Fez 3 x 6? Mochila com 2 a 3 kg e volte para 4.", "faixaTexto": "4 a 6", "tipo": "faixa", "min": 4, "max": 6, "unidade": "reps", "sufixo": ""}, {"id": "remada-unilateral-com-mochila", "nome": "Remada unilateral com mochila", "series": 4, "descanso": 60, "carga": "Mochila com 15 kg", "cargaPadrao": "15 kg", "exec": "1. Mão e joelho do mesmo lado apoiados na cadeira, o outro pé no chão, costas retas.\n2. Puxe a mochila pela alça em direção ao quadril, cotovelo junto ao corpo.\n3. Aperte as costas por 1 s no alto e desça em 2 s.", "erros": "Girar o tronco para subir; puxar só com o braço.", "evol": "Fez 4 x 15? Some 2 a 3 kg na mochila e volte para 10.", "faixaTexto": "10 a 15 cada lado", "tipo": "faixa", "min": 10, "max": 15, "unidade": "reps", "sufixo": "cada lado"}, {"id": "crucifixo-inverso", "nome": "Crucifixo inverso", "series": 3, "descanso": 45, "carga": "1 halter de 5 kg em cada mão", "cargaPadrao": "5 kg", "exec": "1. Tronco inclinado à frente, quase paralelo ao chão, joelhos levemente dobrados, coluna reta.\n2. Abra os braços para os lados, cotovelos um pouco dobrados, aproximando as escápulas.\n3. Desça em 3 s.", "erros": "Dar impulso com o tronco; encolher os ombros.", "evol": "Fez 3 x 20? Faça pausa de 2 s no alto.", "faixaTexto": "12 a 20", "tipo": "faixa", "min": 12, "max": 20, "unidade": "reps", "sufixo": ""}, {"id": "rosca-direta", "nome": "Rosca direta", "series": 3, "descanso": 60, "carga": "1 halter de 5 kg em cada mão", "cargaPadrao": "5 kg", "exec": "1. Em pé, cotovelos colados ao tronco, palmas para a frente.\n2. Suba os halteres sem mover os cotovelos.\n3. Desça em 4 s.", "erros": "Balançar o tronco; cotovelos indo para a frente.", "evol": "Fez 3 x 15? Faça a rosca segurando a mochila (10 kg ou mais) pelas alças e volte para 10.", "faixaTexto": "10 a 15", "tipo": "faixa", "min": 10, "max": 15, "unidade": "reps", "sufixo": ""}, {"id": "pendurado-na-barra", "nome": "Pendurado na barra", "series": 2, "descanso": 60, "carga": "Corpo", "cargaPadrao": "corpo", "exec": "1. Pegada pronada, corpo pendurado e parado.\n2. Ombros levemente ativos, sem relaxar até as orelhas.\n3. Respire com calma. É a pegada que você usa no jiu-jitsu.", "erros": "Balançar; soltar a barra antes do tempo por pressa, não por cansaço.", "evol": "Fez 2 x 45 s? Pendure duas toalhas na barra e segure nelas (pegada de kimono). Volte para 30 s.", "faixaTexto": "30 a 45 s", "tipo": "faixa", "min": 30, "max": 45, "unidade": "s", "sufixo": ""}]}, "4": {"nome": "QUINTA — POSTERIOR, GLÚTEOS E ABDÔMEN", "tema": "Foco e controle", "cor": "#6a4ce2", "desafio": "Treino sem celular: só o cronômetro. Pausa de 1 s no ponto mais difícil de cada repetição. Mente no músculo que trabalha.", "aquec": "2 min de polichinelos; 10 inclinações de tronco com a coluna reta, sem peso; 10 elevações pélvicas; 10 avanços laterais.", "ex": [{"id": "stiff-em-uma-perna", "nome": "Stiff em uma perna", "series": 4, "descanso": 75, "carga": "1 halter de 5 kg em cada mão", "cargaPadrao": "5 kg", "exec": "1. Em pé numa perna, joelho levemente dobrado.\n2. Leve o quadril para trás e incline o tronco, estendendo a perna livre para trás, até sentir a parte de trás da coxa alongar.\n3. Volte contraindo o glúteo. Coluna reta o tempo todo. Se perder o equilíbrio, encoste uma mão na parede.", "erros": "Arredondar as costas; abrir o quadril para o lado.", "evol": "Fez 4 x 12? Coloque a mochila com 5 kg nas costas, ou desça em 4 s.", "faixaTexto": "8 a 12 cada perna", "tipo": "faixa", "min": 8, "max": 12, "unidade": "reps", "sufixo": "cada perna"}, {"id": "elevacao-pelvica-em-uma-perna", "nome": "Elevação pélvica em uma perna", "series": 3, "descanso": 60, "carga": "Anilha de 5 kg no quadril", "cargaPadrao": "5 kg", "exec": "1. Parte de cima das costas apoiada num sofá firme, um pé no chão perto do glúteo, a outra perna no ar.\n2. Suba o quadril até alinhar joelho, quadril e ombro.\n3. Segure 1 s contraindo o glúteo e desça em 2 s.", "erros": "Arquear a lombar no alto; empurrar com a ponta do pé.", "evol": "Fez 3 x 15? Some um halter à anilha (10 kg).", "faixaTexto": "10 a 15 cada perna", "tipo": "faixa", "min": 10, "max": 15, "unidade": "reps", "sufixo": "cada perna"}, {"id": "flexao-de-pernas-com-toalha", "nome": "Flexão de pernas com toalha", "series": 3, "descanso": 75, "carga": "Corpo", "cargaPadrao": "corpo", "exec": "1. Deitado de costas, calcanhares sobre uma toalha em piso liso.\n2. Suba o quadril.\n3. Puxe os calcanhares em direção ao glúteo mantendo o quadril alto, e estenda as pernas devagar, em 3 s.", "erros": "Deixar o quadril cair; fazer rápido demais.", "evol": "Fez 3 x 12? Faça com uma perna só e volte para 6.", "faixaTexto": "6 a 12", "tipo": "faixa", "min": 6, "max": 12, "unidade": "reps", "sufixo": ""}, {"id": "subida-no-banco", "nome": "Subida no banco", "series": 3, "descanso": 60, "carga": "1 halter de 5 kg em cada mão", "cargaPadrao": "5 kg", "exec": "1. Banco ou degrau firme, mais ou menos na altura do joelho.\n2. Pé inteiro em cima. Suba empurrando com essa perna, sem impulso da perna de baixo.\n3. Desça devagar, controlando.", "erros": "Pular com a perna de baixo; joelho caindo para dentro; apoio instável.", "evol": "Fez 3 x 12? Coloque a mochila com 5 kg nas costas e volte para 10.", "faixaTexto": "10 a 12 cada perna", "tipo": "faixa", "min": 10, "max": 12, "unidade": "reps", "sufixo": "cada perna"}, {"id": "prancha-lateral", "nome": "Prancha lateral", "series": 2, "descanso": 45, "carga": "Corpo", "cargaPadrao": "corpo", "exec": "1. Deitado de lado, antebraço embaixo do ombro, pés um sobre o outro.\n2. Suba o quadril até o corpo ficar reto.\n3. Segure sem deixar o quadril cair. Troque de lado sem descanso.", "erros": "Quadril caindo ou indo para trás.", "evol": "Fez 2 x 45 s? Eleve a perna de cima durante a prancha.", "faixaTexto": "30 a 45 s cada lado", "tipo": "faixa", "min": 30, "max": 45, "unidade": "s", "sufixo": "cada lado"}, {"id": "l-sit-grupado-nas-paralelas", "nome": "L-sit grupado nas paralelas", "series": 3, "descanso": 60, "carga": "Corpo", "cargaPadrao": "corpo", "exec": "1. Mãos nas paralelas, braços estendidos, ombros empurrando para baixo.\n2. Tire os pés do chão levando os joelhos ao peito.\n3. Segure com o corpo parado. Se ainda não sai do chão, tire um pé de cada vez.", "erros": "Ombros encolhidos perto das orelhas; braços dobrando.", "evol": "Fez 3 x 20 s? Estenda uma perna de cada vez e volte para 10 s.", "faixaTexto": "10 a 20 s", "tipo": "faixa", "min": 10, "max": 20, "unidade": "s", "sufixo": ""}]}, "5": {"nome": "SEXTA — CORPO INTEIRO (prova da semana)", "tema": "Prova da semana", "cor": "#d28e05", "desafio": "Supere a sua marca da semana em pelo menos 1 exercício: 1 repetição a mais ou mais carga, com execução perfeita. Anote no Registro.", "aquec": "2 min de polichinelos; 10 agachamentos sem peso; 10 flexões leves; 20 s pendurado na barra; 3 barras leves.", "ex": [{"id": "barra-fixa-pronada", "nome": "Barra fixa pronada", "series": 4, "descanso": 120, "carga": "Mesma carga da quarta", "cargaPadrao": "corpo", "exec": "Mesma execução da quarta. Meta: igualar ou superar as repetições de quarta.\n\n1. Mãos um pouco além da largura dos ombros, palmas para a frente.\n2. Comece com os braços estendidos e os ombros puxados para baixo.\n3. Puxe levando o peito em direção à barra até o queixo passar dela.\n4. Desça em 2 a 3 s até estender totalmente.", "erros": "Meia repetição; chutar as pernas; esticar o queixo para alcançar a barra.", "evol": "Fez 4 x 7? Mochila com 2 a 3 kg e volte para 5. Não chegou a 5? Complete a série subindo com um salto e descendo em 5 s.", "faixaTexto": "5 a 7", "tipo": "faixa", "min": 5, "max": 7, "unidade": "reps", "sufixo": ""}, {"id": "flexao-nas-paralelas", "nome": "Flexão nas paralelas", "series": 4, "descanso": 75, "carga": "Mesma carga da segunda", "cargaPadrao": "5 kg", "exec": "Mesma execução da segunda. Meta: igualar ou superar as repetições de segunda.\n\n1. Paralelas na largura dos ombros, punhos retos.\n2. Corpo em prancha: glúteo e abdômen contraídos.\n3. Desça em 2 a 3 s até o peito passar da linha das mãos, cotovelos a uns 45° do tronco.\n4. Empurre o chão até estender os braços. Inspire na descida, solte o ar na subida.", "erros": "Quadril caindo ou empinado; cotovelos abertos a 90° (força o ombro); descida curta.", "evol": "Fez 4 x 12? Some 2,5 kg na mochila e volte para 8. Não chegou a 8 na 1ª série? Tire peso.", "faixaTexto": "8 a 12", "tipo": "faixa", "min": 8, "max": 12, "unidade": "reps", "sufixo": ""}, {"id": "agachamento-bulgaro", "nome": "Agachamento búlgaro", "series": 3, "descanso": 75, "carga": "Mesma carga da terça", "cargaPadrao": "5 kg", "exec": "Mesma execução da terça.\n\n1. De costas para uma cadeira firme encostada na parede, peito do pé de trás apoiado no assento.\n2. Pé da frente longe o bastante para a canela ficar quase vertical no fundo.\n3. Desça em 3 s até a coxa da frente ficar paralela ao chão.\n4. Suba empurrando o calcanhar da frente. Faça todas as repetições de uma perna e troque sem descanso.", "erros": "Joelho da frente caindo para dentro; tronco desabando; perna de trás fazendo a força.", "evol": "Fez 4 x 12 nas duas pernas? Coloque a mochila com 5 kg nas costas, além dos halteres, e volte para 8.", "faixaTexto": "8 a 12 cada perna", "tipo": "faixa", "min": 8, "max": 12, "unidade": "reps", "sufixo": "cada perna"}, {"id": "remada-curvada-com-mochila", "nome": "Remada curvada com mochila", "series": 3, "descanso": 60, "carga": "Mochila com 15 kg", "cargaPadrao": "15 kg", "exec": "1. Em pé, segure a mochila pelas alças com as duas mãos.\n2. Incline o tronco a uns 45°, joelhos levemente dobrados, coluna reta.\n3. Puxe a mochila até o umbigo, aproximando as escápulas, e desça em 2 s.", "erros": "Arredondar as costas; levantar o tronco para ajudar a subir.", "evol": "Fez 3 x 15? Some 2 a 3 kg na mochila e volte para 10.", "faixaTexto": "10 a 15", "tipo": "faixa", "min": 10, "max": 15, "unidade": "reps", "sufixo": ""}, {"id": "elevacao-lateral", "nome": "Elevação lateral", "series": 3, "descanso": 45, "carga": "1 halter de 5 kg em cada mão", "cargaPadrao": "5 kg", "exec": "Mesma execução da segunda.\n\n1. Em pé, tronco levemente inclinado à frente, cotovelos um pouco dobrados.\n2. Suba os braços para os lados até a altura dos ombros, como se empurrasse as mãos para longe.\n3. Desça em 3 s.", "erros": "Balançar o corpo; subir acima do ombro encolhendo o pescoço.", "evol": "Fez 4 x 20? Desça em 5 s ou faça pausa de 2 s no alto antes de pensar em mais carga.", "faixaTexto": "12 a 20", "tipo": "faixa", "min": 12, "max": 20, "unidade": "reps", "sufixo": ""}, {"id": "rosca-martelo", "nome": "Rosca martelo", "series": 2, "descanso": 45, "carga": "1 halter de 5 kg em cada mão", "cargaPadrao": "5 kg", "exec": "1. Em pé, cotovelos colados ao tronco, palmas viradas uma para a outra.\n2. Suba os halteres sem mover os cotovelos.\n3. Desça em 3 a 4 s.", "erros": "Balançar o tronco; subir rápido e soltar na descida.", "evol": "Fez 2 x 15? Desça em 5 s e faça pausa de 1 s no alto.", "faixaTexto": "10 a 15", "tipo": "faixa", "min": 10, "max": 15, "unidade": "reps", "sufixo": ""}]}}};
 var WEEKS = {"1": {"fase": "Reconstrução", "dias": "Seg, Qua, Sex", "series": "Metade das séries, arredondando para cima (4→2, 3→2, 2→1)", "rr": "RR 3 a 4", "oque": "Aprenda a execução de cada exercício. Repetições no início da faixa. Comece a fazer café, almoço e jantar todos os dias.", "desafio": "Aparecer: 3 de 3 treinos, no horário marcado. Dia ruim? Faça 10 minutos e conta como treino feito."}, "2": {"fase": "Reconstrução", "dias": "Seg, Qua, Sex", "series": "1 série a menos em cada exercício (4→3, 3→2, 2→1)", "rr": "RR 3", "oque": "Mesmas cargas. Some 1 ou 2 repetições onde estiver fácil. Acrescente a vitamina da tarde.", "desafio": "Descanso no cronômetro: quando apitar, você volta. Sem celular entre as séries."}, "liberacao": {"oque": "Para seguir para a semana 3: liberação médica e as semanas 1 e 2 cumpridas. Se faltar algo, repita a semana 2.", "desafio": "Paciência também é força: só avance quando estiver pronto."}, "3": {"fase": "Construção", "dias": "Seg a Sex", "series": "Todas as séries", "rr": "RR 2 a 3", "oque": "Primeira semana completa. Anote tudo na aba Registro: essa é a sua linha de base. Sábado: Teste 1 (aba Testes).", "desafio": "5 de 5. Nenhum treino trocado por 'amanhã eu faço'."}, "4": {"fase": "Construção", "dias": "Seg a Sex", "series": "Todas as séries", "rr": "RR 2", "oque": "Progressão dupla: fez o topo da faixa em todas as séries? Aumente a dificuldade (coluna 'Como evoluir').", "desafio": "Controle total: desça em 3 s em todas as repetições da semana. Quem controla a descida controla a luta."}, "5": {"fase": "Intensificação", "dias": "Seg a Sex", "series": "Todas as séries", "rr": "RR 2; última série RR 1", "oque": "Continue subindo repetições e carga. Só a última série de cada exercício chega a RR 1.", "desafio": "Série da verdade: na última série, quando pesar, respire fundo e faça mais 1 repetição limpa."}, "6": {"fase": "Intensificação", "dias": "Seg a Sex", "series": "Todas as séries", "rr": "RR 2; última série RR 1", "oque": "Mantenha a progressão. Durma de 7 a 9 horas: é no descanso que o músculo cresce.", "desafio": "Palavra dada: treino às 8h30 todos os dias, sem adiar. Se adiar, anote o motivo e resolva."}, "7": {"fase": "Pico", "dias": "Seg a Sex", "series": "Todas as séries", "rr": "RR 1", "oque": "Semana mais forte do ciclo. Se a execução piorar, pare a série: técnica vem antes de carga.", "desafio": "Recorde: bata uma marca pessoal (repetição ou carga) em pelo menos 1 exercício por dia e anote."}, "8": {"fase": "Descarga", "dias": "Seg a Sex", "series": "Metade das séries, arredondando para cima", "rr": "RR 3 a 4", "oque": "Mesmas cargas da semana 7 com metade do volume. Sábado: Teste 2, descansado.", "desafio": "Revisão: escreva 3 vitórias do ciclo e 1 ponto a melhorar. Descansar na hora certa também é disciplina."}, "ciclo": {"fase": "Novo ciclo", "dias": "Seg a Sex", "series": "Como nas semanas 3 a 8", "rr": "Como nas semanas 3 a 8", "oque": "Repita as semanas 3 a 8 começando das cargas e repetições que você alcançou. No fim, faça o Teste 3.", "desafio": "Repita os desafios das semanas 3 a 8, agora sabendo do que você é capaz."}};
@@ -288,7 +308,7 @@ var ICON = {
 var LS_KEY = 'rumo90:state';
 var DEFAULT_SETTINGS = {
   startDate: '2026-12-14', liberacao: '', pesoInicial: 79, meta: 90, ganho: 0.35, altura: 204, idade: 23,
-  aguaInicial: 1500, aguaMeta: 2500, aguaPasso: 250, aguaDias: 3, kcalMeta: 3300,
+  aguaInicial: 1500, aguaMeta: 2500, aguaPasso: 250, aguaDias: 3, kcalMeta: 3300, protMeta: 160, gordMeta: 80,
   refeicoes: [
     { nome: 'Café da manhã', kcal: 700 }, { nome: 'Lanche da manhã', kcal: 500 }, { nome: 'Almoço', kcal: 800 },
     { nome: 'Vitamina da tarde', kcal: 700 }, { nome: 'Jantar', kcal: 700 }
@@ -298,10 +318,15 @@ var DEFAULT_SETTINGS = {
 function defaultState() {
   var s = {
     app: 'rumo90', version: 1, savedAt: '', settings: clone(DEFAULT_SETTINGS), plan: clone(DEFAULT_PLAN),
-    days: {}, tests: [], weekly: {}, deleted: { days: {}, tests: {} }, meta: { lastBackup: '', created: nowStamp() }
+    days: {}, tests: [], weekly: {}, foods: defaultFoods(), deleted: { days: {}, tests: {} }, meta: { lastBackup: '', created: nowStamp() }
   };
   s.days['2026-12-08'] = { peso: 79, updatedAt: '2026-12-08T15:00:00.000Z' };
   return s;
+}
+function defaultFoods() { return { updatedAt: '', custom: [], aliases: {}, fav: [] }; }
+function normFoods(f) {
+  var d = defaultFoods(); if (!f || typeof f !== 'object') return d;
+  return { updatedAt: typeof f.updatedAt === 'string' ? f.updatedAt : '', custom: Array.isArray(f.custom) ? f.custom.filter(function (c) { return c && c.id && c.nome; }) : [], aliases: f.aliases && typeof f.aliases === 'object' && !Array.isArray(f.aliases) ? f.aliases : {}, fav: Array.isArray(f.fav) ? f.fav.filter(function (x) { return x && Array.isArray(x.itens); }) : [] };
 }
 function validPlan(p) {
   if (!p || typeof p !== 'object' || !p.days) return false;
@@ -321,13 +346,14 @@ function normalize(st) {
     days: st.days && typeof st.days === 'object' && !Array.isArray(st.days) ? st.days : {},
     tests: Array.isArray(st.tests) ? st.tests.filter(function (t) { return t && t.id && isISO(t.date); }) : [],
     weekly: st.weekly && typeof st.weekly === 'object' ? st.weekly : {},
+    foods: normFoods(st.foods),
     deleted: { days: (st.deleted && st.deleted.days) || {}, tests: (st.deleted && st.deleted.tests) || {} },
     meta: Object.assign({ lastBackup: '', created: nowStamp() }, st.meta || {})
   };
   if (!Array.isArray(out.settings.refeicoes) || !out.settings.refeicoes.length) out.settings.refeicoes = clone(DEFAULT_SETTINGS.refeicoes);
   if (!isISO(out.settings.startDate)) out.settings.startDate = DEFAULT_SETTINGS.startDate;
   if (out.settings.liberacao && !isISO(out.settings.liberacao)) out.settings.liberacao = '';
-  ['pesoInicial', 'meta', 'ganho', 'altura', 'idade', 'aguaInicial', 'aguaMeta', 'aguaPasso', 'aguaDias', 'kcalMeta'].forEach(function (k) {
+  ['pesoInicial', 'meta', 'ganho', 'altura', 'idade', 'aguaInicial', 'aguaMeta', 'aguaPasso', 'aguaDias', 'kcalMeta', 'protMeta', 'gordMeta'].forEach(function (k) {
     var n = parseNum(out.settings[k]); out.settings[k] = n === null ? DEFAULT_SETTINGS[k] : n;
   });
   Object.keys(out.days).forEach(function (k) { if (!isISO(k) || !out.days[k] || typeof out.days[k] !== 'object') delete out.days[k]; });
@@ -423,9 +449,9 @@ function setSaveState(st) {
 /* ============================================================ sincronização com a conta (versão web) */
 var Remote = { db: null, col: null, synced: false, slow: false, writing: false, again: false, sent: {}, unsub: null, timer: null, err: '', dl: null, tries: 0, warned: false };
 function remoteOk() { return BUILD === 'web' && !!Remote.col && Remote.synced && !Remote.err; }
-function stateCore(st) { return { settings: st.settings, plan: st.plan, days: st.days, tests: st.tests, weekly: st.weekly, deleted: st.deleted }; }
+function stateCore(st) { return { settings: st.settings, plan: st.plan, days: st.days, tests: st.tests, weekly: st.weekly, foods: st.foods, deleted: st.deleted }; }
 function remoteDocs(st) {
-  var docs = { core: { kind: 'core', v: 1, settings: st.settings, plan: st.plan, tests: st.tests, weekly: st.weekly, deleted: st.deleted } };
+  var docs = { core: { kind: 'core', v: 1, settings: st.settings, plan: st.plan, tests: st.tests, weekly: st.weekly, foods: st.foods, deleted: st.deleted } };
   Object.keys(Remote.sent).forEach(function (id) { if (/^m-\d{4}-\d{2}$/.test(id)) docs[id] = { kind: 'month', days: {} }; });
   Object.keys(st.days).sort().forEach(function (iso) { var id = 'm-' + iso.slice(0, 7); if (!docs[id]) docs[id] = { kind: 'month', days: {} }; docs[id].days[iso] = st.days[iso]; });
   return docs;
@@ -434,7 +460,7 @@ function remoteToState(list) {
   var st = { app: 'rumo90', days: {}, tests: [], weekly: {}, deleted: { days: {}, tests: {} } };
   list.forEach(function (d) {
     var b = d.data; if (!b || typeof b !== 'object') return;
-    if (d.id === 'core') { st.settings = b.settings; st.plan = b.plan; st.tests = Array.isArray(b.tests) ? b.tests : []; st.weekly = b.weekly || {}; st.deleted = { days: (b.deleted && b.deleted.days) || {}, tests: (b.deleted && b.deleted.tests) || {} }; }
+    if (d.id === 'core') { st.settings = b.settings; st.plan = b.plan; st.tests = Array.isArray(b.tests) ? b.tests : []; st.weekly = b.weekly || {}; st.foods = b.foods; st.deleted = { days: (b.deleted && b.deleted.days) || {}, tests: (b.deleted && b.deleted.tests) || {} }; }
     else if (/^m-\d{4}-\d{2}$/.test(d.id) && b.days && typeof b.days === 'object') Object.keys(b.days).forEach(function (k) { st.days[k] = b.days[k]; });
   });
   return normalize(st);
@@ -510,6 +536,416 @@ function pushDoc(id, attempt) {
   });
 }
 
+/* ============================================================ ALIMENTAÇÃO: base, leitura do texto e metas */
+var FOODS = {"t1":["Arroz, integral, cozido",124.0,2.6,25.8,1.0],"t2":["Arroz, integral, cru",360.0,7.3,77.5,1.9],"t3":["Arroz, tipo 1, cozido",128.0,2.5,28.1,0.2],"t4":["Arroz, tipo 1, cru",358.0,7.2,78.8,0.3],"t5":["Arroz, tipo 2, cozido",130.0,2.6,28.2,0.4],"t6":["Arroz, tipo 2, cru",358.0,7.2,78.9,0.3],"t7":["Aveia, flocos, crua",394.0,13.9,66.6,8.5],"t8":["Biscoito, doce, maisena",443.0,8.1,75.2,12.0],"t9":["Biscoito, doce, recheado com chocolate",472.0,6.4,70.5,19.6],"t10":["Biscoito, doce, recheado com morango",471.0,5.7,71.0,19.6],"t11":["Biscoito, doce, wafer, recheado de chocolate",502.0,5.6,67.5,24.7],"t12":["Biscoito, doce, wafer, recheado de morango",513.0,4.5,67.4,26.4],"t13":["Biscoito, salgado, cream cracker",432.0,10.1,68.7,14.4],"t14":["Bolo, mistura para",419.0,6.2,84.7,6.1],"t15":["Bolo, pronto, aipim",324.0,4.4,47.9,12.7],"t16":["Bolo, pronto, chocolate",410.0,6.2,54.7,18.5],"t17":["Bolo, pronto, coco",333.0,5.7,52.3,11.3],"t18":["Bolo, pronto, milho",311.0,4.8,45.1,12.4],"t19":["Canjica, branca, crua",358.0,7.2,78.1,1.0],"t20":["Canjica, com leite integral",112.0,2.4,23.6,1.2],"t21":["Cereais, milho, flocos, com sal",370.0,7.3,80.8,1.6],"t22":["Cereais, milho, flocos, sem sal",363.0,6.9,80.4,1.2],"t23":["Cereais, mingau, milho, infantil",394.0,6.4,87.3,1.1],"t24":["Cereais, mistura para vitamina, trigo, cevada e aveia",381.0,8.9,81.6,2.1],"t25":["Cereal matinal, milho",365.0,7.2,83.8,1.0],"t26":["Cereal matinal, milho, açúcar",377.0,4.7,88.8,0.7],"t27":["Creme de arroz, pó",386.0,7.0,83.9,1.2],"t28":["Creme de milho, pó",333.0,4.8,86.1,1.6],"t29":["Curau, milho verde",78.0,2.4,13.9,1.6],"t30":["Curau, milho verde, mistura para",402.0,2.2,79.8,13.4],"t31":["Farinha, de arroz, enriquecida",363.0,1.3,85.5,0.3],"t32":["Farinha, de centeio, integral",336.0,12.5,73.3,1.8],"t33":["Farinha, de milho, amarela",351.0,7.2,79.1,1.5],"t34":["Farinha, de rosca",371.0,11.4,75.8,1.5],"t35":["Farinha, de trigo",360.0,9.8,75.1,1.4],"t36":["Farinha, láctea, de cereais",415.0,11.9,77.8,5.8],"t37":["Lasanha, massa fresca, cozida",164.0,5.8,32.5,1.2],"t38":["Lasanha, massa fresca, crua",220.0,7.0,45.1,1.3],"t39":["Macarrão, instantâneo",436.0,8.8,62.4,17.2],"t40":["Macarrão, trigo, cru",371.0,10.0,77.9,1.3],"t41":["Macarrão, trigo, cru, com ovos",371.0,10.3,76.6,2.0],"t42":["Milho, amido, cru",361.0,0.6,87.1,0.0],"t43":["Milho, fubá, cru",353.0,7.2,78.9,1.9],"t44":["Milho, verde, cru",138.0,6.6,28.6,0.6],"t45":["Milho, verde, enlatado, drenado",98.0,3.2,17.1,2.4],"t46":["Mingau tradicional, pó",373.0,0.6,89.3,0.4],"t47":["Pamonha, barra para cozimento, pré-cozida",171.0,2.6,30.7,4.8],"t48":["Pão, aveia, forma",343.0,12.4,59.6,5.7],"t49":["Pão, de soja",309.0,11.3,56.5,3.6],"t50":["Pão, glúten, forma",253.0,12.0,44.1,2.7],"t51":["Pão, milho, forma",292.0,8.3,56.4,3.1],"t52":["Pão, trigo, forma, integral",253.0,9.4,49.9,3.7],"t53":["Pão, trigo, francês",300.0,8.0,58.6,3.1],"t54":["Pão, trigo, sovado",311.0,8.4,61.5,2.8],"t55":["Pastel, de carne, cru",289.0,10.7,42.0,8.8],"t56":["Pastel, de carne, frito",388.0,10.1,43.8,20.1],"t57":["Pastel, de queijo, cru",308.0,9.9,45.9,9.6],"t58":["Pastel, de queijo, frito",422.0,8.7,48.1,22.7],"t59":["Pastel, massa, crua",310.0,6.9,57.4,5.5],"t60":["Pastel, massa, frita",570.0,6.0,49.3,40.9],"t61":["Pipoca, com óleo de soja, sem sal",448.0,9.9,70.3,15.9],"t62":["Polenta, pré-cozida",103.0,2.3,23.3,0.3],"t63":["Torrada, pão francês",377.0,10.5,74.6,3.3],"t64":["Abóbora, cabotian, cozida",48.0,1.4,10.8,0.7],"t65":["Abóbora, cabotian, crua",39.0,1.7,8.4,0.5],"t66":["Abóbora, menina brasileira, crua",14.0,0.6,3.3,0.0],"t67":["Abóbora, moranga, crua",12.0,1.0,2.7,0.1],"t68":["Abóbora, moranga, refogada",29.0,0.4,6.0,0.8],"t69":["Abóbora, pescoço, crua",24.0,0.7,6.1,0.1],"t70":["Abobrinha, italiana, cozida",15.0,1.1,3.0,0.2],"t71":["Abobrinha, italiana, crua",19.0,1.1,4.3,0.1],"t72":["Abobrinha, italiana, refogada",24.0,1.1,4.2,0.8],"t73":["Abobrinha, paulista, crua",31.0,0.6,7.9,0.1],"t74":["Acelga, crua",21.0,1.4,4.6,0.1],"t75":["Agrião, cru",17.0,2.7,2.3,0.2],"t76":["Aipo, cru",19.0,0.8,4.3,0.1],"t77":["Alface, americana, crua",9.0,0.6,1.7,0.1],"t78":["Alface, crespa, crua",11.0,1.3,1.7,0.2],"t79":["Alface, lisa, crua",14.0,1.7,2.4,0.1],"t80":["Alface, roxa, crua",13.0,0.9,2.5,0.2],"t81":["Alfavaca, crua",29.0,2.7,5.2,0.5],"t82":["Alho, cru",113.0,7.0,23.9,0.2],"t83":["Alho-poró, cru",32.0,1.4,6.9,0.1],"t84":["Almeirão, cru",18.0,1.8,3.3,0.2],"t85":["Almeirão, refogado",65.0,1.7,5.7,4.8],"t86":["Batata, baroa, cozida",80.0,0.9,18.9,0.2],"t87":["Batata, baroa, crua",101.0,1.0,24.0,0.2],"t88":["Batata, doce, cozida",77.0,0.6,18.4,0.1],"t89":["Batata, doce, crua",118.0,1.3,28.2,0.1],"t90":["Batata, frita, tipo chips, industrializada",543.0,5.6,51.2,36.6],"t91":["Batata, inglesa, cozida",52.0,1.2,11.9,0.0],"t92":["Batata, inglesa, crua",64.0,1.8,14.7,0.0],"t93":["Batata, inglesa, frita",267.0,5.0,35.6,13.1],"t94":["Batata, inglesa, sauté",68.0,1.3,14.1,0.9],"t95":["Berinjela, cozida",19.0,0.7,4.5,0.1],"t96":["Berinjela, crua",20.0,1.2,4.4,0.1],"t97":["Beterraba, cozida",32.0,1.3,7.2,0.1],"t98":["Beterraba, crua",49.0,1.9,11.1,0.1],"t99":["Biscoito, polvilho doce",438.0,1.3,80.5,12.2],"t100":["Brócolis, cozido",25.0,2.1,4.4,0.5],"t101":["Brócolis, cru",25.0,3.6,4.0,0.3],"t102":["Cará, cozido",78.0,1.5,18.9,0.1],"t103":["Cará, cru",96.0,2.3,23.0,0.1],"t104":["Caruru, cru",34.0,3.2,6.0,0.6],"t105":["Catalonha, crua",24.0,1.9,4.8,0.3],"t106":["Catalonha, refogada",63.0,2.0,4.8,4.8],"t107":["Cebola, crua",39.0,1.7,8.9,0.1],"t108":["Cebolinha, crua",20.0,1.9,3.4,0.4],"t109":["Cenoura, cozida",30.0,0.8,6.7,0.2],"t110":["Cenoura, crua",34.0,1.3,7.7,0.2],"t111":["Chicória, crua",14.0,1.1,2.9,0.1],"t112":["Chuchu, cozido",19.0,0.4,4.8,0.0],"t113":["Chuchu, cru",17.0,0.7,4.1,0.1],"t114":["Coentro, folhas desidratadas",309.0,20.9,48.0,10.4],"t115":["Couve, manteiga, crua",27.0,2.9,4.3,0.5],"t116":["Couve, manteiga, refogada",90.0,1.7,8.7,6.6],"t117":["Couve-flor, crua",23.0,1.9,4.5,0.2],"t118":["Couve-flor, cozida",19.0,1.2,3.9,0.3],"t119":["Espinafre, Nova Zelândia, cru",16.0,2.0,2.6,0.2],"t120":["Espinafre, Nova Zelândia, refogado",67.0,2.7,4.2,5.4],"t121":["Farinha, de mandioca, crua",361.0,1.6,87.9,0.3],"t122":["Farinha, de mandioca, torrada",365.0,1.2,89.2,0.3],"t123":["Farinha, de puba",360.0,1.6,87.3,0.5],"t124":["Fécula, de mandioca",331.0,0.5,81.1,0.3],"t125":["Feijão, broto, cru",39.0,4.2,7.8,0.1],"t126":["Inhame, cru",97.0,2.1,23.2,0.2],"t127":["Jiló, cru",27.0,1.4,6.2,0.2],"t128":["Jurubeba, crua",126.0,4.4,23.1,3.9],"t129":["Mandioca, cozida",125.0,0.6,30.1,0.3],"t130":["Mandioca, crua",151.0,1.1,36.2,0.3],"t131":["Mandioca, farofa, temperada",406.0,2.1,80.3,9.1],"t132":["Mandioca, frita",300.0,1.4,50.3,11.2],"t133":["Manjericão, cru",21.0,2.0,3.6,0.4],"t134":["Maxixe, cru",14.0,1.4,2.7,0.1],"t135":["Mostarda, folha, crua",18.0,2.1,3.2,0.2],"t136":["Nhoque, batata, cozido",181.0,5.9,36.8,1.9],"t137":["Nabo, cru",18.0,1.2,4.1,0.1],"t138":["Palmito, juçara, em conserva",23.0,1.8,4.3,0.4],"t139":["Palmito, pupunha, em conserva",29.0,2.5,5.5,0.5],"t140":["Pão, de queijo, assado",363.0,5.1,34.2,24.6],"t141":["Pão, de queijo, cru",295.0,3.6,38.5,14.0],"t142":["Pepino, cru",10.0,0.9,2.0,0.0],"t143":["Pimentão, amarelo, cru",28.0,1.2,6.0,0.4],"t144":["Pimentão, verde, cru",21.0,1.1,4.9,0.2],"t145":["Pimentão, vermelho, cru",23.0,1.0,5.5,0.1],"t146":["Polvilho, doce",351.0,0.4,86.8,0.0],"t147":["Quiabo, cru",30.0,1.9,6.4,0.3],"t148":["Rabanete, cru",14.0,1.4,2.7,0.1],"t149":["Repolho, branco, cru",17.0,0.9,3.9,0.1],"t150":["Repolho, roxo, cru",31.0,1.9,7.2,0.1],"t151":["Repolho, roxo, refogado",42.0,1.8,7.6,1.2],"t152":["Rúcula, crua",13.0,1.8,2.2,0.1],"t153":["Salsa, crua",33.0,3.3,5.7,0.6],"t154":["Seleta de legumes, enlatada",57.0,3.4,12.7,0.4],"t155":["Serralha, crua",30.0,2.7,4.9,0.7],"t156":["Taioba, crua",34.0,2.9,5.4,0.9],"t157":["Tomate, com semente, cru",15.0,1.1,3.1,0.2],"t158":["Tomate, extrato",61.0,2.4,15.0,0.2],"t159":["Tomate, molho industrializado",38.0,1.4,7.7,0.9],"t160":["Tomate, purê",28.0,1.4,6.9,0.0],"t161":["Tomate, salada",21.0,0.8,5.1,0.0],"t162":["Vagem, crua",25.0,1.8,5.3,0.2],"t163":["Abacate, cru",96.0,1.2,6.0,8.4],"t164":["Abacaxi, cru",48.0,0.9,12.3,0.1],"t165":["Abacaxi, polpa, congelada",31.0,0.5,7.8,0.1],"t166":["Abiu, cru",62.0,0.8,14.9,0.7],"t167":["Açaí, polpa, com xarope de guaraná e glucose",110.0,0.7,21.5,3.7],"t168":["Açaí, polpa, congelada",58.0,0.8,6.2,3.9],"t169":["Acerola, crua",33.0,0.9,8.0,0.2],"t170":["Acerola, polpa, congelada",22.0,0.6,5.5,0.0],"t171":["Ameixa, calda, enlatada",183.0,0.4,46.9,0.0],"t172":["Ameixa, crua",53.0,0.8,13.9,0.0],"t173":["Ameixa, em calda, enlatada, drenada",177.0,1.0,47.7,0.3],"t174":["Atemóia, crua",97.0,1.0,25.3,0.3],"t175":["Banana, da terra, crua",128.0,1.4,33.7,0.2],"t176":["Banana, doce em barra",280.0,2.2,75.7,0.1],"t177":["Banana, figo, crua",105.0,1.1,27.8,0.1],"t178":["Banana, maçã, crua",87.0,1.8,22.3,0.1],"t179":["Banana, nanica, crua",92.0,1.4,23.8,0.1],"t180":["Banana, ouro, crua",112.0,1.5,29.3,0.2],"t181":["Banana, pacova, crua",78.0,1.2,20.3,0.1],"t182":["Banana, prata, crua",98.0,1.3,26.0,0.1],"t183":["Cacau, cru",74.0,1.0,19.4,0.1],"t184":["Cajá-Manga, cru",46.0,1.3,11.4,0.0],"t185":["Cajá, polpa, congelada",26.0,0.6,6.4,0.2],"t186":["Caju, cru",43.0,1.0,10.3,0.3],"t187":["Caju, polpa, congelada",37.0,0.5,9.4,0.2],"t188":["Caju, suco concentrado, envasado",45.0,0.4,10.7,0.2],"t189":["Caqui, chocolate, cru",71.0,0.4,19.3,0.1],"t190":["Carambola, crua",46.0,0.9,11.5,0.2],"t191":["Ciriguela, crua",76.0,1.4,18.9,0.4],"t192":["Cupuaçu, cru",49.0,1.2,10.4,1.0],"t193":["Cupuaçu, polpa, congelada",49.0,0.8,11.4,0.6],"t194":["Figo, cru",41.0,1.0,10.2,0.2],"t195":["Figo, enlatado, em calda",184.0,0.6,50.3,0.2],"t196":["Fruta-pão, crua",67.0,1.1,17.2,0.2],"t197":["Goiaba, branca, com casca, crua",52.0,0.9,12.4,0.5],"t198":["Goiaba, doce em pasta",269.0,0.6,74.1,0.0],"t199":["Goiaba, doce, cascão",286.0,0.4,78.7,0.1],"t200":["Goiaba, vermelha, com casca, crua",54.0,1.1,13.0,0.4],"t201":["Graviola, crua",62.0,0.8,15.8,0.2],"t202":["Graviola, polpa, congelada",38.0,0.6,9.8,0.1],"t203":["Jabuticaba, crua",58.0,0.6,15.3,0.1],"t204":["Jaca, crua",88.0,1.4,22.5,0.3],"t205":["Jambo, cru",27.0,0.9,6.5,0.1],"t206":["Jamelão, cru",41.0,0.5,10.6,0.1],"t207":["Kiwi, cru",51.0,1.3,11.5,0.6],"t208":["Laranja, baía, crua",45.0,1.0,11.5,0.1],"t209":["Laranja, baía, suco",37.0,0.7,8.7,0.0],"t210":["Laranja, da terra, crua",51.0,1.1,12.9,0.2],"t211":["Laranja, da terra, suco",41.0,0.7,9.6,0.1],"t212":["Laranja, lima, crua",46.0,1.1,11.5,0.1],"t213":["Laranja, lima, suco",39.0,0.7,9.2,0.1],"t214":["Laranja, pêra, crua",37.0,1.0,8.9,0.1],"t215":["Laranja, pêra, suco",33.0,0.7,7.6,0.1],"t216":["Laranja, valência, crua",46.0,0.8,11.7,0.2],"t217":["Laranja, valência, suco",36.0,0.5,8.6,0.1],"t218":["Limão, cravo, suco",14.0,0.3,5.2,0.0],"t219":["Limão, galego, suco",22.0,0.6,7.3,0.1],"t220":["Limão, tahiti, cru",32.0,0.9,11.1,0.1],"t221":["Maçã, Argentina, com casca, crua",63.0,0.2,16.6,0.2],"t222":["Maçã, Fuji, com casca, crua",56.0,0.3,15.2,0.0],"t223":["Macaúba, crua",404.0,2.1,13.9,40.7],"t224":["Mamão, doce em calda, drenado",196.0,0.2,54.0,0.1],"t225":["Mamão, Formosa, cru",45.0,0.8,11.6,0.1],"t226":["Mamão, Papaia, cru",40.0,0.5,10.4,0.1],"t227":["Mamão verde, doce em calda, drenado",209.0,0.3,57.6,0.1],"t228":["Manga, Haden, crua",64.0,0.4,16.7,0.3],"t229":["Manga, Palmer, crua",72.0,0.4,19.4,0.2],"t230":["Manga, polpa, congelada",48.0,0.4,12.5,0.2],"t231":["Manga, Tommy Atkins, crua",51.0,0.9,12.8,0.2],"t232":["Maracujá, cru",68.0,2.0,12.3,2.1],"t233":["Maracujá, polpa, congelada",39.0,0.8,9.6,0.2],"t234":["Maracujá, suco concentrado, envasado",42.0,0.8,9.6,0.2],"t235":["Melancia, crua",33.0,0.9,8.1,0.0],"t236":["Melão, cru",29.0,0.7,7.5,0.0],"t237":["Mexerica, Murcote, crua",58.0,0.9,14.9,0.1],"t238":["Mexerica, Rio, crua",37.0,0.7,9.3,0.1],"t239":["Morango, cru",30.0,0.9,6.8,0.3],"t240":["Nêspera, crua",43.0,0.3,11.5,0.0],"t241":["Pequi, cru",205.0,2.3,13.0,18.0],"t242":["Pêra, Park, crua",61.0,0.2,16.1,0.2],"t243":["Pêra, Williams, crua",53.0,0.6,14.0,0.1],"t244":["Pêssego, Aurora, cru",36.0,0.8,9.3,0.0],"t245":["Pêssego, enlatado, em calda",63.0,0.7,16.9,0.0],"t246":["Pinha, crua",88.0,1.5,22.4,0.3],"t247":["Pitanga, crua",41.0,0.9,10.2,0.2],"t248":["Pitanga, polpa, congelada",19.0,0.3,4.8,0.1],"t249":["Romã, crua",56.0,0.4,15.1,0.0],"t250":["Tamarindo, cru",276.0,3.2,72.5,0.5],"t251":["Tangerina, Poncã, crua",38.0,0.8,9.6,0.1],"t252":["Tangerina, Poncã, suco",36.0,0.5,8.8,0.0],"t253":["Tucumã, cru",262.0,2.1,26.5,19.1],"t254":["Umbu, cru",37.0,0.8,9.4,0.0],"t255":["Umbu, polpa, congelada",34.0,0.5,8.8,0.1],"t256":["Uva, Itália, crua",53.0,0.7,13.6,0.2],"t257":["Uva, Rubi, crua",49.0,0.6,12.7,0.2],"t258":["Uva, suco concentrado, envasado",58.0,0.0,14.7,0.0],"t259":["Azeite, de dendê",884.0,0.0,0.0,100.0],"t260":["Azeite, de oliva, extra virgem",884.0,0.0,0.0,100.0],"t261":["Manteiga, com sal",726.0,0.4,0.1,82.4],"t262":["Manteiga, sem sal",758.0,0.4,0.0,86.0],"t263":["Margarina, com óleo hidrogenado, com sal (65% de lipídeos)",596.0,0.0,0.0,67.4],"t264":["Margarina, com óleo hidrogenado, sem sal (80% de lipídeos)",723.0,0.0,0.0,81.7],"t265":["Margarina, com óleo interesterificado, com sal (65%de lipídeos)",594.0,0.0,0.0,67.2],"t266":["Margarina, com óleo interesterificado, sem sal (65% de lipídeos)",593.0,0.0,0.0,67.1],"t267":["Óleo, de babaçu",884.0,0.0,0.0,100.0],"t268":["Óleo, de canola",884.0,0.0,0.0,100.0],"t269":["Óleo, de girassol",884.0,0.0,0.0,100.0],"t270":["Óleo, de milho",884.0,0.0,0.0,100.0],"t271":["Óleo, de pequi",884.0,0.0,0.0,100.0],"t272":["Óleo, de soja",884.0,0.0,0.0,100.0],"t273":["Abadejo, filé, congelado, assado",112.0,23.5,0.0,1.2],"t274":["Abadejo, filé, congelado,cozido",91.0,19.3,0.0,0.9],"t275":["Abadejo, filé, congelado, cru",59.0,13.1,0.0,0.4],"t276":["Abadejo, filé, congelado, grelhado",130.0,27.6,0.0,1.3],"t277":["Atum, conserva em óleo",166.0,26.2,0.0,6.0],"t278":["Atum, fresco, cru",118.0,25.7,0.0,0.9],"t279":["Bacalhau, salgado, cru",136.0,29.0,0.0,1.3],"t280":["Bacalhau, salgado, refogado",140.0,24.0,1.2,3.6],"t281":["Cação, posta, com farinha de trigo, frita",208.0,25.0,3.1,10.0],"t282":["Cação, posta, cozida",116.0,25.6,0.0,0.7],"t283":["Cação, posta, crua",83.0,17.9,0.0,0.8],"t284":["Camarão, Rio Grande, grande, cozido",90.0,19.0,0.0,1.0],"t285":["Camarão, Rio Grande, grande, cru",47.0,10.0,0.0,0.5],"t286":["Camarão, Sete Barbas, sem cabeça, com casca, frito",231.0,18.4,2.9,15.6],"t287":["Caranguejo, cozido",83.0,18.5,0.0,0.4],"t288":["Corimba, cru",128.0,17.4,0.0,6.0],"t289":["Corimbatá, assado",261.0,19.9,0.0,19.6],"t290":["Corimbatá, cozido",239.0,20.1,0.0,16.9],"t291":["Corvina de água doce, crua",101.0,18.9,0.0,2.2],"t292":["Corvina do mar, crua",94.0,18.6,0.0,1.6],"t293":["Corvina grande, assada",147.0,26.8,0.0,3.6],"t294":["Corvina grande, cozida",100.0,23.4,0.0,2.6],"t295":["Dourada de água doce, fresca",131.0,18.8,0.0,5.6],"t296":["Lambari, congelado, cru",131.0,16.8,0.0,6.5],"t297":["Lambari, congelado, frito",327.0,28.4,0.0,22.8],"t298":["Lambari, fresco, cru",152.0,15.7,0.0,9.4],"t299":["Manjuba, com farinha de trigo, frita",344.0,23.5,10.2,22.6],"t300":["Manjuba, frita",349.0,30.1,0.0,24.5],"t301":["Merluza, filé, assado",122.0,26.6,0.0,0.9],"t302":["Merluza, filé, cru",89.0,16.6,0.0,2.0],"t303":["Merluza, filé, frito",192.0,26.9,0.0,8.5],"t304":["Pescada, branca, crua",111.0,16.3,0.0,4.6],"t305":["Pescada, branca, frita",223.0,27.4,0.0,11.8],"t306":["Pescada, filé, com farinha de trigo, frito",283.0,21.4,5.0,19.1],"t307":["Pescada, filé, cru",107.0,16.7,0.0,4.0],"t308":["Pescada, filé, frito",154.0,28.6,0.0,3.6],"t309":["Pescada, filé, molho escabeche",142.0,11.8,5.0,8.0],"t310":["Pescadinha, crua",76.0,15.5,0.0,1.1],"t311":["Pintado, assado",192.0,36.5,0.0,4.0],"t312":["Pintado, cru",91.0,18.6,0.0,1.3],"t313":["Pintado, grelhado",152.0,30.8,0.0,2.3],"t314":["Porquinho, cru",93.0,20.5,0.0,0.6],"t315":["Salmão, filé, com pele, fresco,  grelhado",229.0,23.9,0.0,14.0],"t316":["Salmão, sem pele, fresco, cru",170.0,19.3,0.0,9.7],"t317":["Salmão, sem pele, fresco, grelhado",243.0,26.1,0.0,14.5],"t318":["Sardinha, assada",164.0,32.2,0.0,3.0],"t319":["Sardinha, conserva em óleo",285.0,15.9,0.0,24.0],"t320":["Sardinha, frita",257.0,33.4,0.0,12.7],"t321":["Sardinha, inteira, crua",114.0,21.1,0.0,2.7],"t322":["Tucunaré, filé, congelado, cru",88.0,18.0,0.0,1.2],"t323":["Apresuntado",129.0,13.5,2.9,6.7],"t324":["Caldo de carne, tablete",241.0,7.8,15.1,16.6],"t325":["Caldo de galinha, tablete",251.0,6.3,10.6,20.4],"t326":["Carne, bovina, acém, moído, cozido",212.0,26.7,0.0,10.9],"t327":["Carne, bovina, acém, moído, cru",137.0,19.4,0.0,5.9],"t328":["Carne, bovina, acém, sem gordura, cozido",215.0,27.3,0.0,10.9],"t329":["Carne, bovina, acém, sem gordura, cru",144.0,20.8,0.0,6.1],"t330":["Carne, bovina, almôndegas, cruas",189.0,12.3,9.8,11.2],"t331":["Carne, bovina, almôndegas, fritas",272.0,18.2,14.3,15.8],"t332":["Carne, bovina, bucho, cozido",133.0,21.6,0.0,4.5],"t333":["Carne, bovina, bucho, cru",137.0,20.5,0.0,5.5],"t334":["Carne, bovina, capa de contra-filé, com gordura, crua",217.0,19.2,0.0,15.0],"t335":["Carne, bovina, capa de contra-filé, com gordura, grelhada",312.0,30.7,0.0,20.0],"t336":["Carne, bovina, capa de contra-filé, sem gordura, crua",131.0,21.5,0.0,4.3],"t337":["Carne, bovina, capa de contra-filé, sem gordura, grelhada",239.0,35.1,0.0,10.0],"t338":["Carne, bovina, charque, cozido",263.0,36.4,0.0,11.9],"t339":["Carne, bovina, charque, cru",249.0,22.7,0.0,16.8],"t340":["Carne, bovina, contra-filé, à milanesa",352.0,20.6,12.2,24.0],"t341":["Carne, bovina, contra-filé de costela, cru",202.0,19.8,0.0,13.1],"t342":["Carne, bovina, contra-filé de costela, grelhado",275.0,29.9,0.0,16.3],"t343":["Carne, bovina, contra-filé, com gordura, cru",206.0,21.2,0.0,12.8],"t344":["Carne, bovina, contra-filé, com gordura, grelhado",278.0,32.4,0.0,15.5],"t345":["Carne, bovina, contra-filé, sem gordura, cru",157.0,24.0,0.0,6.0],"t346":["Carne, bovina, contra-filé, sem gordura, grelhado",194.0,35.9,0.0,4.5],"t347":["Carne, bovina, costela, assada",373.0,28.8,0.0,27.7],"t348":["Carne, bovina, costela, crua",358.0,16.7,0.0,31.8],"t349":["Carne, bovina, coxão duro, sem gordura, cozido",217.0,31.9,0.0,8.9],"t350":["Carne, bovina, coxão duro, sem gordura, cru",148.0,21.5,0.0,6.2],"t351":["Carne, bovina, coxão mole, sem gordura, cozido",219.0,32.4,0.0,8.9],"t352":["Carne, bovina, coxão mole, sem gordura, cru",169.0,21.2,0.0,8.7],"t353":["Carne, bovina, cupim, assado",330.0,28.6,0.0,23.0],"t354":["Carne, bovina, cupim, cru",221.0,19.5,0.0,15.3],"t355":["Carne, bovina, fígado, cru",141.0,20.7,1.1,5.4],"t356":["Carne, bovina, fígado, grelhado",225.0,29.9,4.2,9.0],"t357":["Carne, bovina, filé mingnon, sem gordura, cru",143.0,21.6,0.0,5.6],"t358":["Carne, bovina, filé mingnon, sem gordura, grelhado",220.0,32.8,0.0,8.8],"t359":["Carne, bovina, flanco, sem gordura, cozido",196.0,29.4,0.0,7.8],"t360":["Carne, bovina, flanco, sem gordura, cru",141.0,20.0,0.0,6.2],"t361":["Carne, bovina, fraldinha, com gordura, cozida",338.0,24.2,0.0,26.0],"t362":["Carne, bovina, fraldinha, com gordura, crua",221.0,17.6,0.0,16.1],"t363":["Carne, bovina, lagarto, cozido",222.0,32.9,0.0,9.1],"t364":["Carne, bovina, lagarto, cru",135.0,20.5,0.0,5.2],"t365":["Carne, bovina, língua, cozida",315.0,21.4,0.0,24.8],"t366":["Carne, bovina, língua, crua",215.0,17.1,0.0,15.8],"t367":["Carne, bovina, maminha, crua",153.0,20.9,0.0,7.0],"t368":["Carne, bovina, maminha, grelhada",153.0,30.7,0.0,2.4],"t369":["Carne, bovina, miolo de alcatra, sem gordura, cru",163.0,21.6,0.0,7.8],"t370":["Carne, bovina, miolo de alcatra, sem gordura, grelhado",241.0,31.9,0.0,11.6],"t371":["Carne, bovina, músculo, sem gordura, cozido",194.0,31.2,0.0,6.7],"t372":["Carne, bovina, músculo, sem gordura, cru",142.0,21.6,0.0,5.5],"t373":["Carne, bovina, paleta, com gordura, crua",159.0,21.4,0.0,7.5],"t374":["Carne, bovina, paleta, sem gordura, cozida",194.0,29.7,0.0,7.4],"t375":["Carne, bovina, paleta, sem gordura, crua",141.0,21.0,0.0,5.7],"t376":["Carne, bovina, patinho, sem gordura, cru",133.0,21.7,0.0,4.5],"t377":["Carne, bovina, patinho, sem gordura, grelhado",219.0,35.9,0.0,7.3],"t378":["Carne, bovina, peito, sem gordura, cozido",338.0,22.2,0.0,27.0],"t379":["Carne, bovina, peito, sem gordura, cru",259.0,17.6,0.0,20.4],"t380":["Carne, bovina, picanha, com gordura, crua",213.0,18.8,0.0,14.7],"t381":["Carne, bovina, picanha, com gordura, grelhada",289.0,26.4,0.0,19.5],"t382":["Carne, bovina, picanha, sem gordura, crua",134.0,21.3,0.0,4.7],"t383":["Carne, bovina, picanha, sem gordura, grelhada",238.0,31.9,0.0,11.3],"t384":["Carne, bovina, seca, cozida",313.0,26.9,0.0,21.9],"t385":["Carne, bovina, seca, crua",313.0,19.7,0.0,25.4],"t386":["Coxinha de frango, frita",283.0,9.6,34.5,11.8],"t387":["Croquete, de carne, cru",246.0,12.0,13.9,15.6],"t388":["Croquete, de carne, frito",347.0,16.9,18.1,22.7],"t389":["Empada de frango, pré-cozida, assada",358.0,6.9,47.5,15.6],"t390":["Empada, de frango, pré-cozida",377.0,7.3,35.5,22.9],"t391":["Frango, asa, com pele, crua",213.0,18.1,0.0,15.1],"t392":["Frango, caipira, inteiro, com pele, cozido",243.0,23.9,0.0,15.6],"t393":["Frango, caipira, inteiro, sem pele, cozido",196.0,29.6,0.0,7.7],"t394":["Frango, coração, cru",222.0,12.6,0.0,18.6],"t395":["Frango, coração, grelhado",207.0,22.4,0.6,12.1],"t396":["Frango, coxa, com pele, assada",215.0,28.5,0.1,10.4],"t397":["Frango, coxa, com pele, crua",161.0,17.1,0.0,9.8],"t398":["Frango, coxa, sem pele, cozida",167.0,26.9,0.0,5.8],"t399":["Frango, coxa, sem pele, crua",120.0,17.8,0.0,4.9],"t400":["Frango, fígado, cru",106.0,17.6,0.0,3.5],"t401":["Frango, filé, à milanesa",221.0,28.5,7.5,7.8],"t402":["Frango, inteiro, com pele, cru",226.0,16.4,0.0,17.3],"t403":["Frango, inteiro, sem pele, assado",187.0,28.0,0.0,7.5],"t404":["Frango, inteiro, sem pele, cozido",170.0,25.0,0.0,7.1],"t405":["Frango, inteiro, sem pele, cru",129.0,20.6,0.0,4.6],"t406":["Frango, peito, com pele, assado",212.0,33.4,0.0,7.6],"t407":["Frango, peito, com pele, cru",149.0,20.8,0.0,6.7],"t408":["Frango, peito, sem pele, cozido",163.0,31.5,0.0,3.2],"t409":["Frango, peito, sem pele, cru",119.0,21.5,0.0,3.0],"t410":["Frango, peito, sem pele, grelhado",159.0,32.0,0.0,2.5],"t411":["Frango, sobrecoxa, com pele, assada",260.0,28.7,0.0,15.2],"t412":["Frango, sobrecoxa, com pele, crua",255.0,15.5,0.0,20.9],"t413":["Frango, sobrecoxa, sem pele, assada",233.0,29.2,0.0,12.0],"t414":["Frango, sobrecoxa, sem pele, crua",162.0,17.6,0.0,9.6],"t415":["Hambúrguer, bovino, cru",215.0,13.2,4.2,16.2],"t416":["Hambúrguer, bovino, frito",258.0,20.0,6.3,17.0],"t417":["Hambúrguer, bovino, grelhado",210.0,13.2,11.3,12.4],"t418":["Lingüiça, frango, crua",218.0,14.2,0.0,17.4],"t419":["Lingüiça, frango, frita",245.0,18.3,0.0,18.5],"t420":["Lingüiça, frango, grelhada",244.0,18.2,0.0,18.4],"t421":["Lingüiça, porco, crua",227.0,16.1,0.0,17.6],"t422":["Lingüiça, porco, frita",280.0,20.5,0.0,21.3],"t423":["Lingüiça, porco, grelhada",296.0,23.2,0.0,21.9],"t424":["Mortadela",269.0,12.0,5.8,21.6],"t425":["Peru, congelado, assado",163.0,26.2,0.0,5.7],"t426":["Peru, congelado, cru",94.0,18.1,0.0,1.8],"t427":["Porco, bisteca, crua",164.0,21.5,0.0,8.0],"t428":["Porco, bisteca, frita",311.0,33.7,0.0,18.5],"t429":["Porco, bisteca, grelhada",280.0,28.9,0.0,17.4],"t430":["Porco, costela, assada",402.0,30.2,0.0,30.3],"t431":["Porco, costela, crua",256.0,18.0,0.0,19.8],"t432":["Porco, lombo, assado",210.0,35.7,0.0,6.4],"t433":["Porco, lombo, cru",176.0,22.6,0.0,8.8],"t434":["Porco, orelha, salgada, crua",258.0,18.5,0.0,19.9],"t435":["Porco, pernil, assado",262.0,32.1,0.0,13.9],"t436":["Porco, pernil, cru",186.0,20.1,0.0,11.1],"t437":["Porco, rabo, salgado, cru",377.0,15.6,0.0,34.5],"t438":["Presunto, com capa de gordura",128.0,14.4,1.4,6.8],"t439":["Presunto, sem capa de gordura",94.0,14.3,2.1,2.7],"t440":["Quibe, assado",136.0,14.6,12.9,2.7],"t441":["Quibe, cru",109.0,12.4,10.8,1.7],"t442":["Quibe, frito",254.0,14.9,12.3,15.8],"t443":["Salame",398.0,25.8,2.9,30.6],"t444":["Toucinho, cru",593.0,11.5,0.0,60.3],"t445":["Toucinho, frito",697.0,27.3,0.0,64.3],"t446":["Bebida láctea, pêssego",55.0,2.1,7.6,1.9],"t447":["Creme de Leite",221.0,1.5,4.5,22.5],"t448":["Iogurte, natural",51.0,4.1,1.9,3.0],"t449":["Iogurte, natural, desnatado",41.0,3.8,5.8,0.3],"t451":["Iogurte, sabor morango",70.0,2.7,9.7,2.3],"t452":["Iogurte, sabor pêssego",68.0,2.5,9.4,2.3],"t453":["Leite, condensado",313.0,7.7,57.0,6.7],"t454":["Leite, de cabra",66.0,3.1,5.2,3.8],"t455":["Leite, de vaca, achocolatado",83.0,2.1,14.2,2.2],"t456":["Leite, de vaca, desnatado, pó",362.0,34.7,53.0,0.9],"t459":["Leite, de vaca, integral, pó",497.0,25.4,39.2,26.9],"t460":["Leite, fermentado",70.0,1.9,15.7,0.1],"t461":["Queijo, minas, frescal",264.0,17.4,3.2,20.2],"t462":["Queijo, minas, meia cura",321.0,21.2,3.6,24.6],"t463":["Queijo, mozarela",330.0,22.6,3.0,25.2],"t464":["Queijo, parmesão",453.0,35.6,1.7,33.5],"t465":["Queijo, pasteurizado",303.0,9.4,5.7,27.4],"t466":["Queijo, petit suisse, morango",121.0,5.8,18.5,2.8],"t467":["Queijo, prato",360.0,22.7,1.9,29.1],"t468":["Queijo, requeijão, cremoso",257.0,9.6,2.4,23.4],"t469":["Queijo, ricota",140.0,12.6,3.8,8.1],"t470":["Bebida isotônica, sabores variados",26.0,0.0,6.4,0.0],"t471":["Café, infusão 10%",9.0,0.7,1.5,0.1],"t472":["Cana, aguardente 1",216.0,0.0,0.0,0.0],"t473":["Cana, caldo de",65.0,0.0,18.2,0.0],"t474":["Cerveja, pilsen 2",41.0,0.6,3.3,0.0],"t475":["Chá, erva-doce, infusão 5%",1.0,0.0,0.4,0.0],"t476":["Chá, mate, infusão 5%",3.0,0.0,0.6,0.1],"t477":["Chá, preto, infusão 5%",2.0,0.0,0.6,0.0],"t478":["Coco, água de",22.0,0.0,5.3,0.0],"t479":["Refrigerante, tipo água tônica",31.0,0.0,8.0,0.0],"t480":["Refrigerante, tipo cola",34.0,0.0,8.7,0.0],"t481":["Refrigerante, tipo guaraná",39.0,0.0,10.0,0.0],"t482":["Refrigerante, tipo laranja",46.0,0.0,11.8,0.0],"t483":["Refrigerante, tipo limão",40.0,0.0,10.3,0.0],"t484":["Omelete, de queijo",268.0,15.6,0.4,22.0],"t485":["Ovo, de codorna, inteiro, cru",177.0,13.7,0.8,12.7],"t486":["Ovo, de galinha, clara, cozida/10minutos",59.0,13.4,0.0,0.1],"t487":["Ovo, de galinha, gema, cozida/10minutos",353.0,15.9,1.6,30.8],"t488":["Ovo, de galinha, inteiro, cozido/10minutos",146.0,13.3,0.6,9.5],"t489":["Ovo, de galinha, inteiro, cru",143.0,13.0,1.6,8.9],"t490":["Ovo, de galinha, inteiro, frito",240.0,15.6,1.2,18.6],"t491":["Achocolatado, pó",401.0,4.2,91.2,2.2],"t492":["Açúcar, cristal",387.0,0.3,99.6,0.0],"t493":["Açúcar, mascavo",369.0,0.8,94.5,0.1],"t494":["Açúcar, refinado",387.0,0.3,99.5,0.0],"t495":["Chocolate, ao leite",540.0,7.2,59.6,30.3],"t496":["Chocolate, ao leite, com castanha do Pará",559.0,7.4,55.4,34.2],"t497":["Chocolate, ao leite, dietético",557.0,6.9,56.3,33.8],"t498":["Chocolate, meio amargo",475.0,4.9,62.4,29.9],"t499":["Cocada branca",449.0,1.1,81.4,13.6],"t500":["Doce, de abóbora, cremoso",199.0,0.9,54.6,0.2],"t501":["Doce, de leite, cremoso",306.0,5.5,59.5,6.0],"t502":["Geléia, mocotó, natural",106.0,2.1,24.2,0.1],"t503":["Glicose de milho",292.0,0.0,79.4,0.0],"t504":["Maria mole",301.0,3.8,73.6,0.2],"t505":["Maria mole, coco queimado",307.0,3.9,75.1,0.1],"t506":["Marmelada",257.0,0.4,70.8,0.1],"t507":["Mel, de abelha",309.0,0.0,84.0,0.0],"t508":["Melado",297.0,0.0,76.6,0.0],"t509":["Quindim",411.0,4.7,46.3,24.4],"t510":["Rapadura",352.0,1.0,90.8,0.1],"t511":["Café, pó, torrado",419.0,14.7,65.8,11.9],"t512":["Capuccino, pó",417.0,11.3,73.6,8.6],"t513":["Fermento em pó, químico",90.0,0.5,43.9,0.1],"t514":["Fermento, biológico, levedura, tablete",90.0,17.0,7.7,1.5],"t515":["Gelatina, sabores variados, pó",380.0,8.9,89.2,0.0],"t518":["Shoyu",61.0,3.3,11.6,0.3],"t519":["Tempero a base de sal",21.0,2.7,2.1,0.3],"t520":["Azeitona, preta, conserva",194.0,1.2,5.5,20.3],"t521":["Azeitona, verde, conserva",137.0,0.9,4.1,14.2],"t522":["Chantilly, spray, com gordura vegetal",315.0,0.5,16.9,27.3],"t523":["Leite, de coco",166.0,1.0,2.2,18.4],"t524":["Maionese, tradicional com ovos",302.0,0.6,7.9,30.5],"t525":["Acarajé",289.0,8.3,19.1,19.9],"t526":["Arroz carreteiro",154.0,10.8,11.6,7.1],"t527":["Baião de dois, arroz e feijão-de-corda",136.0,6.2,20.4,3.2],"t528":["Barreado",165.0,18.3,0.2,9.5],"t529":["Bife à cavalo, com contra filé",291.0,23.7,0.0,21.1],"t530":["Bolinho de arroz",274.0,8.0,41.7,8.3],"t531":["Camarão à baiana",101.0,7.9,3.2,6.0],"t532":["Charuto, de repolho",78.0,6.8,10.1,1.1],"t533":["Cuscuz, de milho, cozido com sal",113.0,2.2,25.3,0.7],"t534":["Cuscuz, paulista",142.0,2.6,22.5,4.6],"t535":["Cuxá, molho",80.0,5.6,5.7,3.6],"t536":["Dobradinha",125.0,19.8,0.0,4.4],"t537":["Estrogonofe de carne",173.0,15.0,3.0,10.8],"t538":["Estrogonofe de frango",157.0,17.6,2.6,8.0],"t539":["Feijão tropeiro mineiro",152.0,10.2,19.6,6.8],"t540":["Feijoada",117.0,8.7,11.6,6.5],"t541":["Frango, com açafrão",113.0,9.7,4.1,6.2],"t542":["Macarrão, molho bolognesa",120.0,4.9,22.5,0.9],"t543":["Maniçoba",134.0,10.0,3.4,8.7],"t544":["Quibebe",86.0,8.6,6.6,2.7],"t545":["Salada, de legumes, com maionese",96.0,1.1,8.9,7.0],"t546":["Salada, de legumes, cozida no vapor",35.0,2.0,7.1,0.3],"t547":["Salpicão, de frango",148.0,13.9,4.6,7.8],"t548":["Sarapatel",123.0,18.5,1.1,4.4],"t549":["Tabule",57.0,2.0,10.6,1.2],"t550":["Tacacá",47.0,7.0,3.4,0.4],"t551":["Tapioca, com manteiga",348.0,0.1,63.6,10.9],"t552":["Tucupi, com pimenta-de-cheiro",27.0,2.1,4.7,0.3],"t553":["Vaca atolada",145.0,5.1,10.1,9.3],"t554":["Vatapá",255.0,6.0,9.7,23.2],"t555":["Virado à paulista",307.0,10.2,14.1,25.6],"t556":["Yakisoba",113.0,7.5,18.3,2.6],"t557":["Amendoim, grão, cru",544.0,27.2,20.3,43.9],"t558":["Amendoim, torrado, salgado",606.0,22.5,18.7,54.0],"t559":["Ervilha, em vagem",88.0,7.5,14.2,0.5],"t560":["Ervilha, enlatada, drenada",74.0,4.6,13.4,0.4],"t561":["Feijão, carioca, cozido",76.0,4.8,13.6,0.5],"t562":["Feijão, carioca, cru",329.0,20.0,61.2,1.3],"t563":["Feijão, fradinho, cozido",78.0,5.1,13.5,0.6],"t564":["Feijão, fradinho, cru",339.0,20.2,61.2,2.4],"t565":["Feijão, jalo, cozido",93.0,6.1,16.5,0.5],"t566":["Feijão, jalo, cru",328.0,20.1,61.5,0.9],"t567":["Feijão, preto, cozido",77.0,4.5,14.0,0.5],"t568":["Feijão, preto, cru",324.0,21.3,58.8,1.2],"t569":["Feijão, rajado, cozido",85.0,5.5,15.3,0.4],"t570":["Feijão, rajado, cru",326.0,17.3,62.9,1.2],"t571":["Feijão, rosinha, cozido",68.0,4.5,11.8,0.5],"t572":["Feijão, rosinha, cru",337.0,20.9,62.2,1.3],"t573":["Feijão, roxo, cozido",77.0,5.7,12.9,0.5],"t574":["Feijão, roxo, cru",331.0,22.2,60.0,1.2],"t575":["Grão-de-bico, cru",355.0,21.2,57.9,5.4],"t576":["Guandu, cru",344.0,19.0,64.0,2.1],"t577":["Lentilha, cozida",93.0,6.3,16.3,0.5],"t578":["Lentilha, crua",339.0,23.2,62.0,0.8],"t579":["Paçoca, amendoim",487.0,16.0,52.4,26.1],"t580":["Pé-de-moleque, amendoim",503.0,13.2,54.7,28.0],"t581":["Soja, farinha",404.0,36.0,38.4,14.6],"t582":["Soja, extrato solúvel, natural, fluido",39.0,2.4,4.3,1.6],"t583":["Soja, extrato solúvel, pó",459.0,35.7,28.5,26.2],"t584":["Soja, queijo (tofu)",64.0,6.6,2.1,4.0],"t585":["Tremoço, cru",381.0,33.6,43.8,10.3],"t586":["Tremoço, em conserva",121.0,11.1,12.4,3.8],"t587":["Amêndoa, torrada, salgada",581.0,18.6,29.5,47.3],"t588":["Castanha-de-caju, torrada, salgada",570.0,18.5,29.1,46.3],"t589":["Castanha-do-Brasil, crua",643.0,14.5,15.1,63.5],"t590":["Coco, cru",406.0,3.7,10.4,42.0],"t592":["Farinha, de mesocarpo de babaçu, crua",329.0,1.4,79.2,0.2],"t593":["Gergelim, semente",584.0,21.2,21.6,50.4],"t594":["Linhaça, semente",495.0,14.1,43.3,32.3],"t595":["Pinhão, cozido",174.0,3.0,43.9,0.7],"t596":["Pupunha, cozida",219.0,2.5,29.6,12.8],"t597":["Noz, crua",620.0,14.0,18.4,59.4],"x1":["Leite integral",60,3.0,4.6,3.2],"x2":["Leite desnatado",35,3.3,4.9,0.0],"x3":["Pasta de amendoim integral",590,26.0,18.0,48.0],"x4":["Whey protein concentrado",400,80.0,10.0,5.0],"x5":["Macarrão cozido",158,5.8,30.9,0.9],"x6":["Goma de tapioca (hidratada)",240,0.0,60.0,0.0],"x7":["Pão de forma tradicional",260,9.0,47.0,3.0],"x8":["Peito de peru defumado",100,18.0,3.0,2.0]};      // id -> [nome, kcal, proteína, carboidrato, gordura] por 100 g
+var ALIASES = [{"k":["pao frances","pao","paozinho","pao de sal","pao careca","pao carioquinha","pao bengala"],"f":"t53","n":"Pão francês","m":{"un":50,"fatia":25}},{"k":["pao de forma","pao de forma tradicional","pao de sanduiche","pao bola"],"f":"x7","n":"Pão de forma","m":{"un":25,"fatia":25}},{"k":["pao integral","pao de forma integral","pao de trigo integral"],"f":"t52","n":"Pão de forma integral","m":{"un":25,"fatia":25}},{"k":["torrada"],"f":"t63","n":"Torrada","m":{"un":10,"fatia":10}},{"k":["pao de queijo"],"f":"t140","n":"Pão de queijo","m":{"un":30}},{"k":["tapioca","goma de tapioca","goma"],"f":"x6","n":"Tapioca (goma)","m":{"un":60,"colher":20}},{"k":["cuscuz","cuscuz de milho","cuscuz nordestino","flocao"],"f":"t533","n":"Cuscuz de milho","m":{"pedaco":100,"fatia":100,"un":100,"colher":30,"prato":200,"porcao":150}},{"k":["arroz","arroz branco","arroz cozido"],"f":"t3","n":"Arroz branco cozido","m":{"colher":25,"escumadeira":45,"xicara":160,"prato":150,"porcao":150}},{"k":["arroz integral"],"f":"t1","n":"Arroz integral cozido","m":{"colher":25,"escumadeira":45,"xicara":160,"prato":150,"porcao":150}},{"k":["macarrao","macarrao cozido","espaguete","massa","miojo cozido"],"f":"x5","n":"Macarrão cozido","m":{"escumadeira":110,"pegador":110,"xicara":140,"prato":220,"colher":25,"porcao":200}},{"k":["aveia","aveia em flocos","flocos de aveia"],"f":"t7","n":"Aveia em flocos","m":{"colher":15,"colherch":5,"xicara":80}},{"k":["biscoito cream cracker","cream cracker","bolacha agua e sal","biscoito agua e sal","bolacha cream cracker"],"f":"t13","n":"Biscoito cream cracker","m":{"un":6}},{"k":["biscoito maisena","bolacha maisena","biscoito maizena","bolacha maizena"],"f":"t8","n":"Biscoito maisena","m":{"un":5}},{"k":["biscoito recheado","bolacha recheada"],"f":"t9","n":"Biscoito recheado","m":{"un":13}},{"k":["bolo de chocolate"],"f":"t16","n":"Bolo de chocolate","m":{"fatia":60,"pedaco":60}},{"k":["bolo de milho"],"f":"t18","n":"Bolo de milho","m":{"fatia":60,"pedaco":60}},{"k":["bolo de aipim","bolo de mandioca","bolo de macaxeira"],"f":"t15","n":"Bolo de aipim","m":{"fatia":60,"pedaco":60}},{"k":["bolo de coco"],"f":"t17","n":"Bolo de coco","m":{"fatia":60,"pedaco":60}},{"k":["milho","milho verde"],"f":"t45","n":"Milho verde (lata, drenado)","m":{"colher":24,"lata":200}},{"k":["farofa"],"f":"t131","n":"Farofa","m":{"colher":15,"d":30}},{"k":["farinha","farinha de mandioca"],"f":"t122","n":"Farinha de mandioca","m":{"colher":16,"d":16}},{"k":["pipoca"],"f":"t61","n":"Pipoca","m":{"xicara":10,"saco":100}},{"k":["ovo","ovo cozido","ovo de galinha"],"f":"t488","n":"Ovo cozido","m":{"un":50}},{"k":["ovo frito","ovo mexido","ovo frito na manteiga","ovo estrelado","ovo na frigideira"],"f":"t490","n":"Ovo frito ou mexido","m":{"un":50}},{"k":["omelete","omelete de queijo"],"f":"t484","n":"Omelete de queijo","m":{"un":120,"porcao":120}},{"k":["clara","clara de ovo","clara cozida"],"f":"t486","n":"Clara de ovo","m":{"un":30}},{"k":["ovo de codorna"],"f":"t485","n":"Ovo de codorna","m":{"un":10}},{"k":["frango","peito de frango","frango grelhado","file de frango","peito de frango grelhado","frango assado"],"f":"t410","n":"Peito de frango grelhado","m":{"file":100,"pedaco":100,"un":100,"colher":25,"porcao":120}},{"k":["frango cozido","frango desfiado","peito de frango cozido","peito de frango desfiado"],"f":"t408","n":"Peito de frango cozido","m":{"file":100,"pedaco":100,"un":100,"colher":25,"porcao":120}},{"k":["coxa","coxa de frango"],"f":"t398","n":"Coxa de frango (sem pele)","m":{"un":70}},{"k":["sobrecoxa","sobrecoxa de frango"],"f":"t413","n":"Sobrecoxa (sem pele, assada)","m":{"un":90}},{"k":["carne moida","moida","carne moida cozida","patinho moido"],"f":"t326","n":"Carne moída","m":{"colher":25,"porcao":100,"concha":100}},{"k":["carne","bife","carne bovina","patinho","bife de patinho","carne grelhada","carne assada","carne cozida"],"f":"t377","n":"Carne (patinho grelhado)","m":{"bife":100,"file":100,"pedaco":100,"un":100,"porcao":120}},{"k":["alcatra","bife de alcatra"],"f":"t370","n":"Alcatra grelhada","m":{"bife":100,"file":100,"pedaco":100,"un":100}},{"k":["acem","carne de panela"],"f":"t328","n":"Acém cozido","m":{"pedaco":100,"porcao":120}},{"k":["coxao mole","cha de dentro"],"f":"t351","n":"Coxão mole cozido","m":{"bife":100,"pedaco":100}},{"k":["contra file","contrafile"],"f":"t337","n":"Contra-filé grelhado","m":{"bife":100,"pedaco":100}},{"k":["figado","bife de figado"],"f":"t356","n":"Fígado grelhado","m":{"bife":100}},{"k":["lombo","lombo de porco","lombo suino"],"f":"t432","n":"Lombo de porco assado","m":{"fatia":50,"pedaco":100}},{"k":["bisteca","bisteca de porco"],"f":"t429","n":"Bisteca grelhada","m":{"un":100}},{"k":["pernil"],"f":"t435","n":"Pernil assado","m":{"fatia":50,"pedaco":100}},{"k":["linguica","linguica de porco","calabresa","linguica calabresa"],"f":"t423","n":"Linguiça de porco grelhada","m":{"un":60,"gomo":60,"pedaco":30}},{"k":["linguica de frango"],"f":"t420","n":"Linguiça de frango grelhada","m":{"un":60,"gomo":60}},{"k":["hamburguer","hamburguer bovino","carne de hamburguer"],"f":"t417","n":"Hambúrguer bovino grelhado","m":{"un":80}},{"k":["presunto"],"f":"t439","n":"Presunto","m":{"fatia":15}},{"k":["peito de peru","peru"],"f":"x8","n":"Peito de peru","m":{"fatia":15}},{"k":["mortadela"],"f":"t424","n":"Mortadela","m":{"fatia":15}},{"k":["salame"],"f":"t443","n":"Salame","m":{"fatia":5}},{"k":["atum","atum em lata","atum enlatado"],"f":"t277","n":"Atum em lata","m":{"lata":120,"colher":20}},{"k":["sardinha","sardinha em lata"],"f":"t319","n":"Sardinha em lata","m":{"lata":85,"un":30}},{"k":["peixe","file de peixe","pescada"],"f":"t308","n":"Filé de peixe (pescada)","m":{"file":100,"pedaco":100,"posta":120}},{"k":["salmao"],"f":"t317","n":"Salmão grelhado","m":{"file":120,"pedaco":100,"posta":120}},{"k":["camarao"],"f":"t284","n":"Camarão cozido","m":{"un":10,"colher":20}},{"k":["queijo","mussarela","mucarela","mozarela","queijo mussarela","queijo mucarela"],"f":"t463","n":"Queijo muçarela","m":{"fatia":15,"d":30}},{"k":["queijo minas","minas frescal","queijo branco","queijo frescal"],"f":"t461","n":"Queijo minas frescal","m":{"fatia":30,"d":30}},{"k":["queijo prato"],"f":"t467","n":"Queijo prato","m":{"fatia":15}},{"k":["parmesao","queijo parmesao","queijo ralado"],"f":"t464","n":"Queijo parmesão","m":{"colher":6,"d":6}},{"k":["requeijao"],"f":"t468","n":"Requeijão cremoso","m":{"colher":30,"colherch":10,"d":20}},{"k":["ricota"],"f":"t469","n":"Ricota","m":{"fatia":30,"colher":25}},{"k":["iogurte","iogurte natural"],"f":"t448","n":"Iogurte natural","m":{"pote":170,"copo":200}},{"k":["iogurte desnatado","iogurte natural desnatado"],"f":"t449","n":"Iogurte desnatado","m":{"pote":170,"copo":200}},{"k":["leite","leite integral","leite de vaca"],"f":"x1","n":"Leite integral","m":{"copo":200,"xicara":240,"caixa":1000,"d":200}},{"k":["leite desnatado"],"f":"x2","n":"Leite desnatado","m":{"copo":200,"xicara":240,"caixa":1000,"d":200}},{"k":["whey","whey protein","proteina","proteina em po","scoop de whey"],"f":"x4","n":"Whey protein","m":{"scoop":30,"colher":15,"un":30}},{"k":["tofu"],"f":"t584","n":"Tofu","m":{"fatia":50,"pedaco":50}},{"k":["feijao","feijao carioca","caldo de feijao","feijao cozido"],"f":"t561","n":"Feijão carioca cozido","m":{"concha":90,"colher":20,"escumadeira":50,"xicara":170,"porcao":140}},{"k":["feijao preto"],"f":"t567","n":"Feijão preto cozido","m":{"concha":90,"colher":20,"escumadeira":50,"xicara":170,"porcao":140}},{"k":["feijoada"],"f":"t540","n":"Feijoada","m":{"concha":150,"porcao":250,"prato":300}},{"k":["feijao tropeiro","tropeiro"],"f":"t539","n":"Feijão tropeiro","m":{"colher":20,"porcao":150}},{"k":["lentilha"],"f":"t577","n":"Lentilha cozida","m":{"concha":90,"colher":20}},{"k":["banana","banana prata"],"f":"t182","n":"Banana prata","m":{"un":60}},{"k":["banana nanica","banana dagua","banana d agua"],"f":"t179","n":"Banana nanica","m":{"un":85}},{"k":["banana da terra"],"f":"t175","n":"Banana-da-terra","m":{"un":100}},{"k":["maca"],"f":"t222","n":"Maçã","m":{"un":130}},{"k":["laranja"],"f":"t214","n":"Laranja pera","m":{"un":140}},{"k":["suco de laranja","suco"],"f":"t215","n":"Suco de laranja","m":{"copo":200}},{"k":["tangerina","mexerica","bergamota"],"f":"t251","n":"Tangerina","m":{"un":120}},{"k":["mamao","papaia","mamao papaia"],"f":"t226","n":"Mamão papaia","m":{"un":270,"fatia":100,"metade":135}},{"k":["mamao formosa"],"f":"t225","n":"Mamão formosa","m":{"fatia":150}},{"k":["manga"],"f":"t231","n":"Manga","m":{"un":200}},{"k":["abacate"],"f":"t163","n":"Abacate","m":{"colher":30,"un":300}},{"k":["melancia"],"f":"t235","n":"Melancia","m":{"fatia":200}},{"k":["melao"],"f":"t236","n":"Melão","m":{"fatia":150}},{"k":["abacaxi"],"f":"t164","n":"Abacaxi","m":{"fatia":75}},{"k":["morango"],"f":"t239","n":"Morango","m":{"un":12,"xicara":150}},{"k":["uva"],"f":"t256","n":"Uva","m":{"un":8,"cacho":150,"xicara":150}},{"k":["goiaba"],"f":"t200","n":"Goiaba","m":{"un":170}},{"k":["pera"],"f":"t243","n":"Pera","m":{"un":130}},{"k":["kiwi"],"f":"t207","n":"Kiwi","m":{"un":75}},{"k":["acai","acai na tigela"],"f":"t167","n":"Açaí (polpa com xarope)","m":{"copo":200,"tigela":300,"colher":30}},{"k":["azeite","azeite de oliva"],"f":"t260","n":"Azeite","m":{"colher":13,"colherch":4,"fio":5,"d":8}},{"k":["oleo","oleo de soja"],"f":"t272","n":"Óleo","m":{"colher":13,"colherch":4,"d":8}},{"k":["manteiga"],"f":"t261","n":"Manteiga","m":{"colher":15,"colherch":5,"ponta":5,"d":10}},{"k":["margarina"],"f":"t265","n":"Margarina","m":{"colher":15,"colherch":5,"ponta":5,"d":10}},{"k":["pasta de amendoim","manteiga de amendoim"],"f":"x3","n":"Pasta de amendoim","m":{"colher":15,"colherch":5,"d":15}},{"k":["amendoim"],"f":"t558","n":"Amendoim torrado","m":{"punhado":30,"colher":15}},{"k":["castanha","castanha de caju"],"f":"t588","n":"Castanha-de-caju","m":{"un":2.5,"punhado":30}},{"k":["castanha do para","castanha do brasil"],"f":"t589","n":"Castanha-do-pará","m":{"un":4}},{"k":["acucar"],"f":"t494","n":"Açúcar","m":{"colher":12,"colherch":4,"d":8}},{"k":["mel"],"f":"t507","n":"Mel","m":{"colher":20,"colherch":7,"d":10}},{"k":["achocolatado","nescau","toddy"],"f":"t491","n":"Achocolatado em pó","m":{"colher":16,"colherch":5,"d":16}},{"k":["cafe","cafezinho","cafe preto"],"f":"t471","n":"Café (sem açúcar)","m":{"xicara":50,"copo":150,"un":50,"d":100}},{"k":["refrigerante","coca","coca cola","refri"],"f":"t480","n":"Refrigerante de cola","m":{"copo":200,"lata":350}},{"k":["guarana","refrigerante de guarana"],"f":"t481","n":"Refrigerante de guaraná","m":{"copo":200,"lata":350}},{"k":["cerveja"],"f":"t474","n":"Cerveja","m":{"lata":350,"copo":300,"garrafa":600}},{"k":["chocolate","chocolate ao leite","barra de chocolate"],"f":"t495","n":"Chocolate ao leite","m":{"un":25,"quadrado":5,"barra":90}},{"k":["doce de leite"],"f":"t501","n":"Doce de leite","m":{"colher":20,"d":20}},{"k":["leite condensado"],"f":"t453","n":"Leite condensado","m":{"colher":20,"d":20}},{"k":["pacoca"],"f":"t579","n":"Paçoca","m":{"un":20}},{"k":["batata doce"],"f":"t88","n":"Batata-doce cozida","m":{"un":150,"pedaco":80,"fatia":40,"colher":40}},{"k":["batata","batata inglesa","batata cozida"],"f":"t91","n":"Batata cozida","m":{"un":130,"pedaco":60,"colher":30}},{"k":["batata frita","fritas"],"f":"t93","n":"Batata frita","m":{"porcao":100,"punhado":50}},{"k":["mandioca","aipim","macaxeira","mandioca cozida","aipim cozido","macaxeira cozida"],"f":"t129","n":"Mandioca cozida","m":{"pedaco":80,"colher":30,"porcao":150}},{"k":["mandioca frita","aipim frito","macaxeira frita"],"f":"t132","n":"Mandioca frita","m":{"pedaco":40,"porcao":120}},{"k":["inhame"],"f":"t126","n":"Inhame","m":{"pedaco":80,"un":80}},{"k":["salada","alface","folhas"],"f":"t78","n":"Alface","m":{"prato":50,"porcao":50,"folha":10}},{"k":["tomate"],"f":"t157","n":"Tomate","m":{"un":100,"fatia":15,"rodela":15}},{"k":["cenoura"],"f":"t110","n":"Cenoura","m":{"un":100,"colher":12}},{"k":["brocolis"],"f":"t100","n":"Brócolis cozido","m":{"ramo":20,"colher":15,"xicara":90}},{"k":["pepino"],"f":"t142","n":"Pepino","m":{"un":150,"fatia":10,"rodela":10}},{"k":["beterraba"],"f":"t97","n":"Beterraba cozida","m":{"colher":15,"un":100,"fatia":10}},{"k":["chuchu"],"f":"t112","n":"Chuchu cozido","m":{"colher":20,"porcao":100}},{"k":["abobora"],"f":"t64","n":"Abóbora cozida","m":{"colher":30,"pedaco":80}},{"k":["abobrinha"],"f":"t70","n":"Abobrinha cozida","m":{"colher":20,"porcao":100}},{"k":["pastel","pastel de queijo"],"f":"t58","n":"Pastel de queijo frito","m":{"un":80}},{"k":["pastel de carne"],"f":"t56","n":"Pastel de carne frito","m":{"un":80}},{"k":["coxinha"],"f":"t386","n":"Coxinha de frango","m":{"un":70}},{"k":["quibe","kibe"],"f":"t442","n":"Quibe frito","m":{"un":70}},{"k":["maionese"],"f":"t524","n":"Maionese","m":{"colher":15,"colherch":5,"d":15}},{"k":["polenta"],"f":"t62","n":"Polenta","m":{"pedaco":100,"fatia":100}}];  // [{k:[chaves], f:id, n:nome, m:{medida:gramas}}]
+var NUMW = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, quatorze: 14, catorze: 14, quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19, vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, sessenta: 60, setenta: 70, oitenta: 80, noventa: 90, cem: 100, cento: 100, duzentos: 200, duzentas: 200, trezentos: 300, trezentas: 300, quatrocentos: 400, quatrocentas: 400, quinhentos: 500, quinhentas: 500, seiscentos: 600, seiscentas: 600, setecentos: 700, oitocentos: 800, novecentos: 900, mil: 1000 };
+var UNIT_RX = [
+  [/^(kg|quilos?|kilos?)\b/, 'g', 1000], [/^(g|gr|grs|gramas?)\b/, 'g', 1], [/^(ml|mls|mililitros?)\b/, 'g', 1], [/^(l|litros?)\b/, 'g', 1000],
+  [/^colher(es)? de servir\b/, 'escumadeira'], [/^colher(es)? (de )?(cha|chazinho)\b/, 'colherch'], [/^colher(es)? (de )?sobremesa\b/, 'colhersob'],
+  [/^colher(es)?( de sopa)?( cheias?| rasas?| bem cheias?)?\b/, 'colher'], [/^colheradas?\b/, 'colher'],
+  [/^(unidades?|un|und|uni)\b/, 'un'], [/^fatias?\b/, 'fatia'], [/^xicaras?( de cha)?\b/, 'xicara'], [/^(copos?|copinhos?)( americanos?| grandes?| duplos?| cheios?)?\b/, 'copo'],
+  [/^conchas?\b/, 'concha'], [/^escumadeiras?\b/, 'escumadeira'], [/^pegadores?\b/, 'pegador'], [/^(pedacos?|pedacinhos?)\b/, 'pedaco'],
+  [/^(files?|filezinhos?)\b/, 'file'], [/^bifes?\b/, 'bife'], [/^(latas?|latinhas?)\b/, 'lata'], [/^(potes?|potinhos?)\b/, 'pote'],
+  [/^(scoops?|medidas?|dosadores?)\b/, 'scoop'], [/^porc(ao|oes)\b/, 'porcao'], [/^punhados?\b/, 'punhado'], [/^pratos?( fundos?| rasos?| cheios?)?\b/, 'prato'],
+  [/^gomos?\b/, 'gomo'], [/^(ramos?|raminhos?)\b/, 'ramo'], [/^rodelas?\b/, 'rodela'], [/^folhas?\b/, 'folha'], [/^cachos?\b/, 'cacho'], [/^tigelas?\b/, 'tigela'],
+  [/^garrafas?\b/, 'garrafa'], [/^caixas?\b/, 'caixa'], [/^(quadrados?|quadradinhos?)\b/, 'quadrado'], [/^barras?\b/, 'barra'], [/^postas?\b/, 'posta'],
+  [/^(sacos?|saquinhos?|pacotes?)\b/, 'saco'], [/^fios?\b/, 'fio'], [/^pontas?( de faca)?\b/, 'ponta'], [/^doses?\b/, 'scoop']
+];
+var UNIT_LABEL = { g: 'g', un: 'un', fatia: 'fatia', colher: 'colher de sopa', colherch: 'colher de chá', colhersob: 'colher de sobremesa', xicara: 'xícara', copo: 'copo', concha: 'concha', escumadeira: 'escumadeira', pegador: 'pegador', pedaco: 'pedaço', file: 'filé', bife: 'bife', lata: 'lata', pote: 'pote', scoop: 'scoop', porcao: 'porção', punhado: 'punhado', prato: 'prato', gomo: 'gomo', ramo: 'ramo', rodela: 'rodela', folha: 'folha', cacho: 'cacho', tigela: 'tigela', garrafa: 'garrafa', caixa: 'caixa', quadrado: 'quadrado', barra: 'barra', posta: 'posta', saco: 'pacote', fio: 'fio', ponta: 'ponta de faca', metade: 'metade' };
+var UNIT_GENERIC = { un: 100, fatia: 25, colher: 15, colherch: 5, colhersob: 10, xicara: 240, copo: 200, concha: 90, escumadeira: 45, pegador: 110, pedaco: 80, file: 100, bife: 100, lata: 150, pote: 170, scoop: 30, porcao: 100, punhado: 30, prato: 200, gomo: 60, ramo: 20, rodela: 15, folha: 10, cacho: 150, tigela: 300, garrafa: 600, caixa: 1000, quadrado: 5, barra: 90, posta: 120, saco: 100, fio: 5, ponta: 5 };
+var KEEP_S = { brocolis: 1, lapis: 1, tenis: 1, pires: 1, onibus: 1, tres: 1, mais: 1, menos: 1, gas: 1, atras: 1, depois: 1, pais: 1 };
+var STOPW = { de: 1, do: 1, da: 1, dos: 1, das: 1, com: 1, e: 1, o: 1, a: 1, os: 1, as: 1, um: 1, uma: 1, no: 1, na: 1, em: 1 };
+var FILLERS = ['no cafe da manha', 'cafe da manha', 'de manha', 'pela manha', 'de manhazinha', 'hoje', 'agora', 'no almoco', 'no jantar', 'na janta', 'no lanche', 'a tarde', 'de tarde', 'a noite', 'de noite', 'eu', 'comi', 'tomei', 'bebi', 'almocei', 'jantei', 'lanchei', 'foi', 'foram', 'teve', 'tinha', 'tambem', 'so', 'apenas', 'aproximadamente', 'cerca de', 'mais ou menos', 'uns', 'umas', 'tipo', 'mais'];
+
+function fnorm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/½/g, ' 0.5 ').replace(/[^a-z0-9.,/ ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+function singw(w) {
+  if (w.length <= 3 || KEEP_S[w] || /^\d/.test(w)) return w;
+  if (/(oes|aes)$/.test(w)) return w.slice(0, -3) + 'ao';
+  if (/aos$/.test(w)) return w.slice(0, -1);
+  if (/eis$/.test(w)) return w.slice(0, -3) + 'el';
+  if (/(res|zes)$/.test(w)) return w.slice(0, -2);
+  if (/ns$/.test(w)) return w.slice(0, -2) + 'm';
+  if (/s$/.test(w)) return w.slice(0, -1);
+  return w;
+}
+function sing(s) { return s.split(' ').map(singw).join(' '); }
+var ALIAS_IDX = null, FOOD_IDX = null;
+function buildIdx() {
+  if (ALIAS_IDX) return;
+  ALIAS_IDX = ALIASES.map(function (a) { return { a: a, ks: a.k.map(sing) }; });
+  FOOD_IDX = Object.keys(FOODS).map(function (id) { var nm = FOODS[id][0]; return { id: id, nome: nm, toks: sing(fnorm(nm.replace(/,/g, ' '))).split(' ') }; });
+}
+function foodData(ref) {
+  if (!ref) return null;
+  if (ref.charAt(0) === 'u') { var c = (S.foods.custom || []).filter(function (x) { return x.id === ref; })[0]; return c ? { nome: c.nome, k100: [c.kcal, c.p, c.c, c.g], m: c.m || {} } : null; }
+  var f = FOODS[ref]; if (!f) return null;
+  return { nome: f[0], k100: [f[1], f[2], f[3], f[4]], m: {} };
+}
+function aliasFor(q) {
+  buildIdx();
+  var learned = S.foods.aliases && S.foods.aliases[q];
+  if (learned && foodData(learned.f)) {
+    var base = null; ALIAS_IDX.forEach(function (x) { if (x.a.f === learned.f) base = base || x.a; });
+    return { f: learned.f, n: learned.n || foodData(learned.f).nome, m: Object.assign({}, base ? base.m : {}, foodData(learned.f).m, learned.m || {}), exact: true };
+  }
+  var best = null, bs = 0, qq = ' ' + q + ' ';
+  ALIAS_IDX.forEach(function (x) {
+    x.ks.forEach(function (k) {
+      var s = 0;
+      if (q === k) s = 1000 + k.length; else if (qq.indexOf(' ' + k + ' ') >= 0) s = k.length;
+      if (s > bs) { bs = s; best = x.a; }
+    });
+  });
+  if (!best) return null;
+  return { f: best.f, n: best.n, m: best.m, exact: bs >= 1000 };
+}
+function searchFoods(text, limit) {
+  buildIdx();
+  var q = sing(fnorm(text)), toks = q.split(' ').filter(function (t) { return t.length > 1 && !STOPW[t]; });
+  if (!toks.length) return [];
+  var out = [];
+  ALIAS_IDX.forEach(function (x) {
+    var hit = x.ks.some(function (k) { return toks.every(function (t) { return (' ' + k + ' ').indexOf(' ' + t) >= 0; }); });
+    if (hit) out.push({ ref: x.a.f, nome: x.a.n, m: x.a.m, score: 3 + 1 / (1 + x.a.n.length) });
+  });
+  (S.foods.custom || []).forEach(function (c) {
+    var nt = sing(fnorm(c.nome)).split(' ');
+    if (toks.every(function (t) { return nt.some(function (w) { return w.indexOf(t) === 0; }); })) out.push({ ref: c.id, nome: c.nome, m: c.m || {}, score: 2.5 });
+  });
+  FOOD_IDX.forEach(function (f) {
+    var ok = toks.every(function (t) { return f.toks.some(function (w) { return w === t || (t.length >= 3 && w.indexOf(t) === 0); }); });
+    if (!ok) return;
+    var sc = 1 + (/(cozid|grelhad|assad)/.test(f.toks.join(' ')) && toks.indexOf('cru') < 0 && toks.indexOf('crua') < 0 ? 0.3 : 0) - f.nome.length / 1000;
+    out.push({ ref: f.id, nome: f.nome, m: {}, score: sc });
+  });
+  var seen = {};
+  out = out.filter(function (o) { if (seen[o.ref + '|' + o.nome]) return false; seen[o.ref + '|' + o.nome] = 1; return true; });
+  out.sort(function (a, b) { return b.score - a.score; });
+  return out.slice(0, limit || 40);
+}
+function wordsToNumbers(s) {
+  s = s.replace(/\bmeia duzia\b/g, '6').replace(/\b(uma )?duzia\b/g, '12').replace(/\bmetade d[eoa]s? (um |uma )?/g, '0.5 ');
+  var keys = Object.keys(NUMW).sort(function (a, b) { return b.length - a.length; }).join('|');
+  var rx = new RegExp('\\b((?:' + keys + ')(?:\\s+e\\s+(?:' + keys + '))*)\\b', 'g');
+  s = s.replace(rx, function (m) { return String(m.split(/\s+e\s+/).reduce(function (a, w) { return a + (NUMW[w.trim()] || 0); }, 0)); });
+  s = s.replace(/(\d+(?:\.\d+)?)\s+e\s+mei[oa]\b/g, function (m, n) { return String(+n + 0.5); });
+  s = s.replace(/\bmei[oa]\b/g, '0.5');
+  return s;
+}
+function stripFillers(s) {
+  var changed = true;
+  while (changed) {
+    changed = false;
+    for (var i = 0; i < FILLERS.length; i++) {
+      var f = FILLERS[i];
+      if (s.indexOf(f + ' ') === 0 && s.length > f.length + 1) { s = s.slice(f.length + 1); changed = true; }
+      if (s.length > f.length + 1 && s.slice(-(f.length + 1)) === ' ' + f) { s = s.slice(0, -(f.length + 1)); changed = true; }
+    }
+    var m = s.match(/^(o|a|os|as|um pouco de|pouco de|um pouquinho de)\s+(.+)$/);
+    if (m) { s = m[2]; changed = true; }
+  }
+  return s.trim();
+}
+function parseSegment(seg) {
+  var s = stripFillers(seg), qty = null, unit = null, mult = 1;
+  var m = s.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+)\s*(.*)$/);
+  if (m) { qty = +m[1] / +m[2]; s = m[3]; }
+  else if ((m = s.match(/^(\d+(?:\.\d+)?)\s*(.*)$/))) { qty = +m[1]; s = m[2]; }
+  s = s.trim();
+  var before = s;
+  for (var i = 0; i < UNIT_RX.length; i++) {
+    var um = s.match(UNIT_RX[i][0]);
+    if (um && (qty !== null || UNIT_RX[i][1] !== 'g')) { unit = UNIT_RX[i][1]; mult = UNIT_RX[i][2] || 1; s = s.slice(um[0].length).trim(); break; }
+  }
+  s = s.replace(/^(de|do|da|dos|das)\s+/, '').trim();
+  if (!s && unit && unit !== 'g') { s = before; unit = null; mult = 1; }
+  if (qty === null) {
+    var t = s.match(/^(.*?)\s+(\d+(?:\.\d+)?)\s*(kg|g|gr|gramas?|ml)$/);
+    if (t) { s = t[1]; qty = +t[2]; unit = 'g'; mult = t[3] === 'kg' ? 1000 : 1; }
+  }
+  s = stripFillers(s.replace(/\b(cheia|cheias|rasa|rasas|grande|grandes|medio|media|medios|medias|pequeno|pequena|pequenos|pequenas|inteiro|inteira)\b/g, ' ').replace(/\s+/g, ' ').trim());
+  return { qty: qty, unit: unit, mult: mult, food: s };
+}
+function gramsFor(qty, unit, mult, m) {
+  var q = qty === null ? null : qty;
+  if (unit === 'g') return { g: (q || 0) * mult, aprox: false };
+  if (unit) {
+    if (m && m[unit]) return { g: (q || 1) * m[unit], aprox: false };
+    if (unit === 'bife' && m && m.file) return { g: (q || 1) * m.file, aprox: false };
+    return { g: (q || 1) * (UNIT_GENERIC[unit] || 100), aprox: true };
+  }
+  if (q !== null) {
+    if (m && m.un) return { g: q * m.un, aprox: false };
+    if (m && m.fatia) return { g: q * m.fatia, aprox: true };
+    if (q >= 20) return { g: q, aprox: true };
+    return { g: q * 100, aprox: true };
+  }
+  if (m && m.d) return { g: m.d, aprox: true };
+  var pri = ['porcao', 'un', 'file', 'bife', 'pedaco', 'pote', 'copo', 'scoop', 'concha', 'fatia', 'xicara', 'colher'];
+  for (var i = 0; i < pri.length; i++) if (m && m[pri[i]]) return { g: m[pri[i]], aprox: true };
+  return { g: 100, aprox: true };
+}
+function macrosOf(k100, g) { var f = g / 100; return { kcal: Math.round(k100[0] * f), p: Math.round(k100[1] * f * 10) / 10, c: Math.round(k100[2] * f * 10) / 10, gd: Math.round(k100[3] * f * 10) / 10 }; }
+function makeItem(seg, p, ref, nome, m, approxMatch) {
+  var fd = foodData(ref), gr = gramsFor(p.qty, p.unit, p.mult, m), mc = macrosOf(fd.k100, gr.g);
+  return { id: uid(), txt: seg, key: sing(p.food), nome: nome || fd.nome, ref: ref, k100: fd.k100, qty: p.qty, unit: p.unit, g: Math.round(gr.g), kcal: mc.kcal, p: mc.p, c: mc.c, gd: mc.gd, aprox: gr.aprox || !!approxMatch, ok: true };
+}
+function parseFoodText(text) {
+  var s = fnorm(text).replace(/(\d),(\d)/g, '$1.$2');
+  s = wordsToNumbers(s);
+  var parts = s.split(/\s*(?:,|;|\+|\be\b|\bmais\b|\bcom\b|\/\/|\n)\s*/).map(function (x) { return x.trim(); }).filter(Boolean);
+  var items = [];
+  parts.forEach(function (seg) {
+    var p = parseSegment(seg);
+    if (!p.food) {
+      var prev = items[items.length - 1];
+      if (prev && prev.ok && p.qty !== null && prev.unit !== 'g') {
+        var fd = foodData(prev.ref), al = aliasFor(prev.key) || { m: fd.m };
+        var q = (prev.qty === null || prev.qty === undefined ? 1 : prev.qty) + p.qty;
+        items[items.length - 1] = makeItem(prev.txt + ' e ' + seg, { qty: q, unit: prev.unit, mult: 1, food: prev.key }, prev.ref, prev.nome, al.m, prev.aprox);
+      }
+      return;
+    }
+    var key = sing(p.food), al = aliasFor(key);
+    if (al) { items.push(makeItem(seg, p, al.f, al.n, al.m, false)); return; }
+    var found = searchFoods(p.food, 1)[0];
+    if (found) { items.push(makeItem(seg, p, found.ref, found.nome, found.m, true)); return; }
+    items.push({ id: uid(), txt: seg, key: key, nome: p.food, ref: null, qty: p.qty, unit: p.unit, g: 0, kcal: 0, p: 0, c: 0, gd: 0, ok: false });
+  });
+  return items;
+}
+
+/* ---------- metas e totais */
+function carbMeta() { var st = S.settings; return Math.max(0, Math.round((st.kcalMeta - 4 * st.protMeta - 9 * st.gordMeta) / 4)); }
+function mealList() { return S.settings.refeicoes; }
+function mealTarget(i) {
+  var list = mealList(), sum = list.reduce(function (a, m) { return a + (parseNum(m.kcal) || 0); }, 0), m = list[i];
+  var share = m && sum > 0 ? (parseNum(m.kcal) || 0) / sum : 0;
+  var st = S.settings;
+  return { kcal: Math.round(st.kcalMeta * share), p: Math.round(st.protMeta * share), c: Math.round(carbMeta() * share), gd: Math.round(st.gordMeta * share) };
+}
+function sumItems(items) {
+  var t = { kcal: 0, p: 0, c: 0, gd: 0, pend: 0 };
+  (items || []).forEach(function (it) { if (!it.ok) { t.pend++; return; } t.kcal += it.kcal || 0; t.p += it.p || 0; t.c += it.c || 0; t.gd += it.gd || 0; });
+  return t;
+}
+function mealIndexes(r) {
+  var n = mealList().length;
+  if (r && r.comida) Object.keys(r.comida).forEach(function (k) { if ((r.comida[k] || []).length && +k + 1 > n) n = +k + 1; });
+  var out = []; for (var i = 0; i < n; i++) out.push(i); return out;
+}
+function nutriOf(r) {
+  var tot = { kcal: 0, p: 0, c: 0, gd: 0, est: 0, n: 0, logged: false, pend: 0 };
+  if (!r) return tot;
+  mealIndexes(r).forEach(function (i) {
+    var items = r.comida && r.comida[i];
+    if (items && items.length) {
+      var s = sumItems(items); tot.kcal += s.kcal; tot.p += s.p; tot.c += s.c; tot.gd += s.gd; tot.pend += s.pend; tot.n++; tot.logged = true;
+    } else if (r.refeicoes && r.refeicoes[i]) { var t = mealTarget(i); tot.kcal += t.kcal; tot.est += t.kcal; tot.n++; }
+  });
+  tot.kcal = Math.round(tot.kcal); tot.p = Math.round(tot.p); tot.c = Math.round(tot.c); tot.gd = Math.round(tot.gd);
+  return tot;
+}
+function kcalOf(r) { var t = nutriOf(r); return { kcal: t.kcal, n: t.n, p: t.p }; }
+function suggestFill(gapK, gapP) {
+  var parts = [], addK = 0, addP = 0;
+  function add(txt, ref, g) { var f = foodData(ref); if (!f) return; var mc = macrosOf(f.k100, g); parts.push(txt); addK += mc.kcal; addP += mc.p; }
+  if (gapP >= 25) { var gf = Math.min(200, Math.max(50, Math.round(gapP / 0.32 / 10) * 10)); add(gf + ' g de frango grelhado', 't410', gf); }
+  else if (gapP >= 8) { var ne = Math.min(4, Math.ceil(gapP / 6.6)); add(ne + ' ' + plural(ne, 'ovo', 'ovos'), 't488', ne * 50); }
+  var remK = gapK - addK;
+  if (remK >= 250) { var np = Math.min(3, Math.max(1, Math.round(remK / 150))); add(np + ' ' + plural(np, 'pão francês', 'pães franceses'), 't53', np * 50); }
+  else if (remK >= 110) { add('1 banana e 1 colher de pasta de amendoim', 't182', 60); var f2 = foodData('x3'), m2 = macrosOf(f2.k100, 15); addK += m2.kcal; addP += m2.p; }
+  if (!parts.length) return '';
+  return 'Sugestão: ' + parts.join(' + ') + ' (≈ +' + fmtInt(addK) + ' kcal, +' + fmtInt(addP) + ' g de proteína).';
+}
+function mealStatus(i, items, done) {
+  var t = mealTarget(i), s = sumItems(items);
+  if (!items || !items.length) return done ? { cls: 'neutral', txt: 'Marcada sem detalhes: conta ≈ ' + fmtInt(t.kcal) + ' kcal estimadas.' } : { cls: 'neutral', txt: 'Meta desta refeição: ≈ ' + fmtInt(t.kcal) + ' kcal e ' + t.p + ' g de proteína.' };
+  var gapK = t.kcal - s.kcal, gapP = t.p - s.p, pend = s.pend ? ' Há ' + s.pend + ' ' + plural(s.pend, 'item', 'itens') + ' sem cálculo.' : '';
+  var okK = gapK <= t.kcal * 0.1, okP = gapP <= Math.max(5, t.p * 0.2);
+  if (okK && okP) return { cls: 'good', txt: '✓ Refeição suprida' + (s.kcal > t.kcal * 1.15 ? ': ' + fmtInt(s.kcal - t.kcal) + ' kcal acima da meta, o que ajuda a ganhar peso.' : '.') + pend };
+  if (okK) return { cls: 'warn', txt: 'Calorias ok, mas faltam ≈ ' + Math.round(gapP) + ' g de proteína.' + pend, sug: suggestFill(0, gapP) };
+  return { cls: 'warn', txt: 'Faltam ≈ ' + fmtInt(gapK) + ' kcal' + (gapP > 5 ? ' e ' + Math.round(gapP) + ' g de proteína' : '') + ' nesta refeição.' + pend, sug: suggestFill(gapK, Math.max(0, gapP)) };
+}
+function currentMealIndex() {
+  var h = new Date().getHours(), n = mealList().length;
+  var idx = h < 10 ? 0 : h < 12 ? 1 : h < 15 ? 2 : h < 18 ? 3 : 4;
+  return Math.min(idx, n - 1);
+}
+
+/* ---------- tela */
+var openMeals = {};
+function itemLine(it, i) {
+  var q = it.unit === 'g' ? '' : (it.qty !== null && it.qty !== undefined ? fmtNum(it.qty, it.qty % 1 ? 1 : 0) + ' ' + (it.unit ? UNIT_LABEL[it.unit] || it.unit : '×') + ' · ' : '');
+  if (!it.ok) return '<div class="fi bad"><div class="grow"><b>Não reconheci: “' + esc(it.txt) + '”</b><div class="tiny">Toque em Escolher para dizer qual alimento é. O app aprende para a próxima vez.</div></div><button class="btn sm primary" data-act="food-fix" data-i="' + i + '" data-id="' + esc(it.id) + '">Escolher</button><button class="mini-x" data-act="food-del" data-i="' + i + '" data-id="' + esc(it.id) + '" aria-label="Remover">✕</button></div>';
+  return '<div class="fi"><button class="grow fi-main" data-act="food-edit" data-i="' + i + '" data-id="' + esc(it.id) + '"><b>' + esc(it.nome) + '</b><span class="tiny muted">' + q + (it.aprox ? '≈ ' : '') + fmtInt(it.g) + ' g · ' + fmtInt(it.kcal) + ' kcal · P ' + fmtNum(it.p, 0) + ' · C ' + fmtNum(it.c, 0) + ' · G ' + fmtNum(it.gd, 0) + '</span></button><button class="mini-x" data-act="food-del" data-i="' + i + '" data-id="' + esc(it.id) + '" aria-label="Remover ' + esc(it.nome) + '">✕</button></div>';
+}
+function macroBar(label, v, meta, unit) {
+  var pct = meta ? clamp(Math.round(v / meta * 100), 0, 100) : 0;
+  return '<div class="mb"><div class="mb-h"><span>' + label + '</span><b>' + fmtInt(v) + ' / ' + fmtInt(meta) + unit + '</b></div><div class="progress' + (v >= meta * 0.95 ? ' good' : '') + '"><i style="width:' + pct + '%"></i></div></div>';
+}
+function dayNutriStatus(t) {
+  var st = S.settings, gapK = st.kcalMeta - t.kcal, gapP = st.protMeta - t.p;
+  if (!t.n) return { cls: 'neutral', txt: 'Registre o que comer em cada refeição: o app soma tudo e mostra quanto falta.' };
+  if (gapK <= st.kcalMeta * 0.05 && gapP <= st.protMeta * 0.1) return { cls: 'good', txt: '✓ Metas do dia batidas' + (t.est ? ' (inclui ' + fmtInt(t.est) + ' kcal estimadas)' : '') + '.' };
+  var bits = [];
+  if (gapK > st.kcalMeta * 0.05) bits.push('≈ ' + fmtInt(gapK) + ' kcal');
+  if (gapP > st.protMeta * 0.1) bits.push(Math.round(gapP) + ' g de proteína');
+  return { cls: 'warn', txt: 'Faltam ' + bits.join(' e ') + ' hoje.' + (t.est ? ' Inclui ' + fmtInt(t.est) + ' kcal estimadas.' : '') };
+}
+function alimentacaoCard(iso, r) {
+  var t = nutriOf(r), st = S.settings, ds = dayNutriStatus(t), cur = iso === todayISO() ? currentMealIndex() : -1;
+  var h = '<div class="card" id="foodCard"><div class="card-h"><h2>Alimentação</h2><span class="sub">TACO · medidas caseiras aproximadas</span></div>' +
+    '<div class="big">' + fmtInt(t.kcal) + ' <span class="small muted">de ' + fmtInt(st.kcalMeta) + ' kcal</span></div>' +
+    '<div class="progress' + (t.kcal >= st.kcalMeta * 0.95 ? ' good' : '') + '" style="margin:8px 0 10px"><i style="width:' + clamp(Math.round(t.kcal / st.kcalMeta * 100), 0, 100) + '%"></i></div>' +
+    '<div class="mbs">' + macroBar('Proteína', t.p, st.protMeta, ' g') + macroBar('Carboidrato', t.c, carbMeta(), ' g') + macroBar('Gordura', t.gd, st.gordMeta, ' g') + '</div>' +
+    '<div class="status-line ' + ds.cls + '">' + esc(ds.txt) + '</div>';
+  mealIndexes(r).forEach(function (i) {
+    var m = mealList()[i] || { nome: 'Refeição ' + (i + 1) }, items = (r.comida && r.comida[i]) || [], done = !!(r.refeicoes && r.refeicoes[i]);
+    var s = sumItems(items), tg = mealTarget(i), ms = mealStatus(i, items, done);
+    var isOpen = openMeals[iso + ':' + i] !== undefined ? openMeals[iso + ':' + i] : (i === cur || s.pend > 0);
+    var pill = items.length ? fmtInt(s.kcal) + ' / ' + fmtInt(tg.kcal) + ' kcal' : done ? '≈ ' + fmtInt(tg.kcal) + ' kcal' : 'meta ' + fmtInt(tg.kcal) + ' kcal';
+    h += '<details class="meal" data-meal="' + i + '"' + (isOpen ? ' open' : '') + '><summary><span class="meal-n">' + esc(m.nome) + '</span><span class="meal-k ' + ms.cls + '">' + (ms.cls === 'good' ? '✓ ' : '') + pill + '</span></summary>' +
+      '<div class="meal-b">' + items.map(function (it) { return itemLine(it, i); }).join('') +
+      '<div class="status-line ' + ms.cls + '" style="margin-top:8px">' + esc(ms.txt) + (ms.sug ? '<br><span class="tiny">' + esc(ms.sug) + '</span>' : '') + '</div>' +
+      '<label class="f" style="margin:10px 0 6px">O que você comeu?<textarea data-act="food-text" data-i="' + i + '" rows="2" placeholder="Ex.: 5 pães e 5 ovos · 150 g de arroz, 1 concha de feijão e 120 g de frango"></textarea></label>' +
+      '<div class="btn-row"><button class="btn primary" data-act="food-add" data-i="' + i + '">Calcular e adicionar</button>' +
+      (hasSpeech() ? '<button class="btn" data-act="food-mic" data-i="' + i + '" aria-label="Ditar">🎤 Falar</button>' : '') +
+      '<button class="btn" data-act="fav-open" data-i="' + i + '">⭐ Favoritos</button>' +
+      (items.length ? '<button class="btn" data-act="fav-save" data-i="' + i + '">Salvar como favorito</button>' : '') + '</div>' +
+      '<p class="tiny muted" style="margin:8px 0 0">No iPhone, toque no microfone do teclado para ditar. Para mais precisão, diga os gramas (ex.: 150 g de arroz).</p>' +
+      (items.length ? '' : '<label class="check' + (done ? ' on' : '') + '" style="margin-top:10px"><input type="checkbox" data-act="refeicao" data-i="' + i + '"' + (done ? ' checked' : '') + '><span style="flex:1">Comi, mas não vou detalhar (conta ≈ ' + fmtInt(tg.kcal) + ' kcal)</span></label>') +
+      '</div></details>';
+  });
+  return h + '<p class="tiny muted" style="margin:10px 0 0">Valores por 100 g: Tabela Brasileira de Composição de Alimentos (TACO 4ª ed., NEPA/Unicamp). Itens fora da TACO usam média de rótulos ou USDA.</p></div>';
+}
+function hasSpeech() { return BUILD === 'pwa' && !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+function startDictation(i) {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return;
+  var ta = document.querySelector('textarea[data-act="food-text"][data-i="' + i + '"]'); if (!ta) return;
+  try {
+    var rec = new SR(); rec.lang = 'pt-BR'; rec.interimResults = false; rec.maxAlternatives = 1;
+    rec.onresult = function (e) { var txt = e.results[0][0].transcript; ta.value = (ta.value ? ta.value + ', ' : '') + txt; toast('Entendi: ' + txt); };
+    rec.onerror = function (e) { toast(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Sem permissão para o microfone aqui. Use o microfone do teclado.' : 'Não consegui ouvir. Tente de novo ou use o microfone do teclado.', 'bad'); };
+    rec.start(); toast('Pode falar…');
+  } catch (er) { toast('Use o microfone do teclado para ditar.', 'bad'); }
+}
+function addFoodText(i) {
+  var ta = document.querySelector('textarea[data-act="food-text"][data-i="' + i + '"]'), txt = ta ? ta.value.trim() : '';
+  if (!txt) { toast('Escreva ou dite o que comeu primeiro.', 'bad'); return; }
+  var items = parseFoodText(txt);
+  if (!items.length) { toast('Não encontrei alimentos nesse texto.', 'bad'); return; }
+  updateDay(curDate, function (r) { if (!r.comida || typeof r.comida !== 'object') r.comida = {}; r.comida[i] = (r.comida[i] || []).concat(items); if (Array.isArray(r.refeicoes)) r.refeicoes[i] = false; });
+  openMeals[curDate + ':' + i] = true;
+  var s = sumItems(items), bad = items.filter(function (x) { return !x.ok; }).length;
+  render(true);
+  toast('+' + fmtInt(s.kcal) + ' kcal · ' + fmtInt(s.p) + ' g de proteína' + (bad ? ' · ' + bad + ' para escolher' : ''));
+}
+function findItem(i, id) { var r = S.days[curDate], arr = r && r.comida && r.comida[i]; if (!arr) return null; for (var k = 0; k < arr.length; k++) if (arr[k].id === id) return { arr: arr, k: k, it: arr[k] }; return null; }
+function openFoodEdit(i, id) {
+  var f = findItem(i, id); if (!f) return; var it = f.it;
+  var body = '<p class="small" style="margin:0 0 8px"><b>' + esc(it.nome) + '</b><br><span class="tiny muted">Você disse: “' + esc(it.txt) + '”</span></p>' +
+    '<label class="f">Quantidade em gramas (ou ml)<input id="fe-g" inputmode="decimal" value="' + esc(String(it.g)) + '"></label><div class="small" id="fe-prev"></div>';
+  openModal('Editar alimento', body, [
+    { label: 'Trocar alimento', onClick: function () { setTimeout(function () { openFoodSearch(i, id, it.key || it.txt); }, 0); return true; } },
+    { label: 'Cancelar' },
+    { label: 'Salvar', cls: 'primary', onClick: function () {
+      var g = parseNum(document.getElementById('fe-g').value); if (g === null || g <= 0 || g > 5000) { toast('Use gramas entre 1 e 5000.', 'bad'); return false; }
+      updateDay(curDate, function () { var ff = findItem(i, id); if (!ff) return; var mc = macrosOf(ff.it.k100, g); Object.assign(ff.it, { g: Math.round(g), kcal: mc.kcal, p: mc.p, c: mc.c, gd: mc.gd, aprox: false, unit: 'g', qty: Math.round(g) }); });
+      render(true); return true;
+    } }
+  ]);
+  var inp = document.getElementById('fe-g'), pv = document.getElementById('fe-prev');
+  var upd = function () { var g = parseNum(inp.value); if (g === null || g <= 0) { pv.textContent = ''; return; } var mc = macrosOf(it.k100, g); pv.textContent = fmtInt(mc.kcal) + ' kcal · P ' + fmtNum(mc.p, 1) + ' g · C ' + fmtNum(mc.c, 1) + ' g · G ' + fmtNum(mc.gd, 1) + ' g'; };
+  inp.addEventListener('input', upd); upd();
+}
+function openFoodSearch(i, id, query) {
+  var f = id ? findItem(i, id) : null, it = f ? f.it : null;
+  var body = '<label class="f">Buscar alimento<input id="fs-q" value="' + esc(query || '') + '" autocomplete="off" placeholder="ex.: tapioca, iogurte, frango"></label>' +
+    '<div id="fs-res" class="fs-res"></div>' +
+    '<label class="check" style="margin-top:10px"><input type="checkbox" id="fs-learn" checked> Lembrar desta escolha para “' + esc(it ? it.key || it.txt : query || '') + '”</label>' +
+    '<div style="margin-top:10px"><button class="btn sm" id="fs-new">Não achou? Criar alimento</button></div>';
+  openModal('Escolher alimento', body, [{ label: 'Fechar' }]);
+  var q = document.getElementById('fs-q'), res = document.getElementById('fs-res');
+  function draw() {
+    var list = searchFoods(q.value, 40);
+    res.innerHTML = list.length ? list.map(function (o, n) { var fd = foodData(o.ref); return '<button class="fs-item" data-n="' + n + '"><b>' + esc(o.nome) + '</b><span class="tiny muted">' + (fd ? fmtInt(fd.k100[0]) + ' kcal · P ' + fmtNum(fd.k100[1], 1) + ' g por 100 g' : '') + '</span></button>'; }).join('') : '<div class="empty">Nada encontrado. Tente outra palavra ou crie o alimento.</div>';
+    Array.prototype.forEach.call(res.querySelectorAll('.fs-item'), function (b) { b.addEventListener('click', function () { choose(list[+b.dataset.n]); }); });
+  }
+  function choose(o) {
+    var learn = document.getElementById('fs-learn').checked;
+    if (it) {
+      var p = { qty: it.qty, unit: it.unit, mult: 1, food: it.key };
+      if (it.unit === 'g') p.qty = it.g || it.qty;
+      var ni = makeItem(it.txt, p, o.ref, o.nome, Object.assign({}, o.m, (foodData(o.ref) || {}).m), false);
+      ni.id = it.id;
+      updateDay(curDate, function () { var ff = findItem(i, id); if (ff) ff.arr[ff.k] = ni; });
+      if (learn && it.key) { S.foods.aliases[it.key] = { f: o.ref, n: o.nome }; S.foods.updatedAt = nowStamp(); touch(); }
+      closeModal(); render(true); toast(o.nome + ': ' + fmtInt(ni.kcal) + ' kcal' + (ni.aprox ? ' (confira os gramas)' : ''));
+    }
+  }
+  q.addEventListener('input', draw); draw();
+  document.getElementById('fs-new').addEventListener('click', function () { openCustomFood(i, id, q.value); });
+}
+function openCustomFood(i, id, name) {
+  var body = '<label class="f">Nome<input id="cf-n" value="' + esc(name || '') + '"></label>' +
+    '<label class="f">A porção abaixo tem quantos gramas (ou ml)?<input id="cf-g" inputmode="decimal" value="100"></label>' +
+    '<div class="fields"><label class="f">Calorias (kcal)<input id="cf-k" inputmode="decimal"></label><label class="f">Proteína (g)<input id="cf-p" inputmode="decimal"></label><label class="f">Carboidrato (g)<input id="cf-c" inputmode="decimal"></label><label class="f">Gordura (g)<input id="cf-gd" inputmode="decimal"></label></div>' +
+    '<p class="tiny muted" style="margin:0">Copie da tabela nutricional da embalagem. Ex.: porção 30 g, 120 kcal, 24 g de proteína.</p>';
+  openModal('Criar alimento', body, [{ label: 'Cancelar' }, { label: 'Salvar', cls: 'primary', onClick: function () {
+    var g = function (x) { return parseNum(document.getElementById(x).value); };
+    var nome = document.getElementById('cf-n').value.trim(), por = g('cf-g'), k = g('cf-k'), p = g('cf-p') || 0, c = g('cf-c') || 0, gd = g('cf-gd') || 0;
+    if (!nome) { toast('Dê um nome.', 'bad'); return false; }
+    if (por === null || por <= 0 || k === null || k < 0) { toast('Preencha a porção (g) e as calorias.', 'bad'); return false; }
+    var f = 100 / por, c1 = { id: 'u' + uid(), nome: nome, kcal: Math.round(k * f * 10) / 10, p: Math.round(p * f * 10) / 10, c: Math.round(c * f * 10) / 10, g: Math.round(gd * f * 10) / 10, m: { un: por, porcao: por } };
+    S.foods.custom.push(c1); S.foods.updatedAt = nowStamp(); touch();
+    toast('Alimento criado: ' + nome);
+    if (id) { var ff = findItem(i, id); if (ff) { var it = ff.it, pp = { qty: it.qty, unit: it.unit, mult: 1, food: it.key }; if (it.unit === 'g') pp.qty = it.g || it.qty; var ni = makeItem(it.txt, pp, c1.id, c1.nome, c1.m, false); ni.id = it.id; updateDay(curDate, function () { var f2 = findItem(i, id); if (f2) f2.arr[f2.k] = ni; }); if (it.key) { S.foods.aliases[it.key] = { f: c1.id, n: c1.nome }; } } }
+    render(true); return true;
+  } }]);
+}
+function openFavorites(i) {
+  var favs = S.foods.fav || [];
+  var body = favs.length ? favs.map(function (f, n) { var s = sumItems(f.itens); return '<div class="list-item"><div class="grow"><b>' + esc(f.nome) + '</b><div class="tiny muted">' + fmtInt(s.kcal) + ' kcal · P ' + fmtInt(s.p) + ' g · ' + f.itens.length + ' ' + plural(f.itens.length, 'item', 'itens') + '</div></div><button class="btn sm primary" data-fav-add="' + n + '">Adicionar</button><button class="mini-x" data-fav-del="' + n + '" aria-label="Excluir favorito">✕</button></div>'; }).join('') : '<div class="empty">Nenhum favorito ainda. Registre uma refeição e toque em “Salvar como favorito”.</div>';
+  openModal('Favoritos', body, [{ label: 'Fechar' }]);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-fav-add]'), function (b) { b.addEventListener('click', function () {
+    var f = favs[+b.dataset.favAdd], copy = clone(f.itens).map(function (x) { x.id = uid(); return x; });
+    updateDay(curDate, function (r) { if (!r.comida || typeof r.comida !== 'object') r.comida = {}; r.comida[i] = (r.comida[i] || []).concat(copy); });
+    openMeals[curDate + ':' + i] = true; closeModal(); render(true); toast('Adicionado: ' + f.nome);
+  }); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-fav-del]'), function (b) { b.addEventListener('click', function () {
+    var n = +b.dataset.favDel; S.foods.fav.splice(n, 1); S.foods.updatedAt = nowStamp(); touch(); closeModal(); openFavorites(i);
+  }); });
+}
+function saveFavorite(i) {
+  var r = S.days[curDate], items = (r && r.comida && r.comida[i]) || [];
+  var ok = items.filter(function (x) { return x.ok; }); if (!ok.length) { toast('Nada para salvar.', 'bad'); return; }
+  var def = (mealList()[i] ? mealList()[i].nome : 'Refeição') + ' (' + fmtD(curDate) + ')';
+  openModal('Salvar favorito', '<label class="f">Nome do favorito<input id="fv-n" value="' + esc(def) + '"></label>', [{ label: 'Cancelar' }, { label: 'Salvar', cls: 'primary', onClick: function () {
+    var n = document.getElementById('fv-n').value.trim(); if (!n) { toast('Dê um nome.', 'bad'); return false; }
+    S.foods.fav.push({ id: uid(), nome: n, itens: clone(ok) }); S.foods.updatedAt = nowStamp(); touch(); toast('Favorito salvo.'); return true;
+  } }]);
+}
+function dietAdvice() {
+  var t = todayISO(), pts = [];
+  for (var i = 0; i < 21; i++) { var d = addDays(t, -i), r = S.days[d], p = r ? parseNum(r.peso) : null; if (p !== null) pts.push({ x: -i, y: p }); }
+  var p14 = pts.filter(function (p) { return p.x >= -13; }), s14 = regressionSlope(p14), span14 = p14.length ? p14[0].x - p14[p14.length - 1].x : 0, s21 = regressionSlope(pts), span21 = pts.length ? pts[0].x - pts[pts.length - 1].x : 0;
+  var kc = [], pr = [];
+  for (var j = 1; j <= 7; j++) { var rr = S.days[addDays(t, -j)], nn = nutriOf(rr); if (nn.logged) { kc.push(nn.kcal); pr.push(nn.p); } }
+  var avgK = kc.length ? kc.reduce(function (a, b) { return a + b; }, 0) / kc.length : null, avgP = pr.length ? pr.reduce(function (a, b) { return a + b; }, 0) / pr.length : null;
+  var st = S.settings, out = { cls: 'neutral', txt: '', act: null, avgK: avgK, avgP: avgP, nK: kc.length };
+  if (s14 === null || span14 < 10) { out.txt = 'Pese-se 3 manhãs por semana por 2 semanas para o app avaliar se as calorias estão certas.'; return out; }
+  var wk14 = s14 * 7, wk21 = s21 !== null && span21 >= 17 ? s21 * 7 : null;
+  if (wk21 !== null && wk21 > 0.5) { out.cls = 'warn'; out.txt = 'Seu peso subiu ' + signed(wk21, 2) + ' kg por semana nas últimas 3 semanas: mais rápido que o ideal (0,3 a 0,5). Sugestão: tirar 150 kcal por dia.'; out.act = -150; return out; }
+  if (wk14 < 0.15) {
+    if (avgK !== null && kc.length >= 4 && avgK < st.kcalMeta * 0.9) { out.cls = 'warn'; out.txt = 'O peso quase não subiu (' + signed(wk14, 2) + ' kg/semana), mas você comeu em média ' + fmtInt(avgK) + ' kcal, abaixo da meta de ' + fmtInt(st.kcalMeta) + '. Primeiro bata a meta atual.'; return out; }
+    out.cls = 'warn'; out.txt = 'O peso subiu só ' + signed(wk14, 2) + ' kg por semana nas últimas 2 semanas. Sugestão: somar 200 kcal por dia.'; out.act = 200; return out;
+  }
+  out.cls = 'good'; out.txt = '✓ Calorias no ponto: peso subindo ' + signed(wk14, 2) + ' kg por semana.'; return out;
+}
+
+
 /* ============================================================ regras do plano */
 function phaseFor(iso) {
   var st = S.settings, start = st.startDate, d = diffDays(start, iso);
@@ -552,11 +988,6 @@ function waterGoal(iso) {
 function metaPeso(iso) {
   var st = S.settings, d = Math.max(0, diffDays(st.startDate, iso));
   return Math.min(st.meta, st.pesoInicial + st.ganho * d / 7);
-}
-function kcalOf(r) {
-  var list = S.settings.refeicoes, tot = 0, n = 0;
-  for (var i = 0; i < list.length; i++) if (r && r.refeicoes && r.refeicoes[i]) { tot += parseNum(list[i].kcal) || 0; n++; }
-  return { kcal: tot, n: n };
 }
 function exById(id) {
   for (var i = 1; i <= 5; i++) { var ex = S.plan.days[String(i)].ex; for (var j = 0; j < ex.length; j++) if (ex[j].id === id) return ex[j]; }
@@ -667,6 +1098,7 @@ function dayHasData(r) {
   if (!r) return false;
   if (parseNum(r.peso) !== null || parseNum(r.sono) !== null || r.energia || (r.agua || 0) > 0 || (r.notas || '').trim()) return true;
   if (r.refeicoes && r.refeicoes.some(Boolean)) return true;
+  if (r.comida && Object.keys(r.comida).some(function (k) { return (r.comida[k] || []).length; })) return true;
   var t = r.treino;
   if (t && (t.feito || t.desafio || t.extra)) return true;
   if (t && t.sets) for (var k in t.sets) if (Array.isArray(t.sets[k]) && t.sets[k].some(function (s) { return s && (parseNum(s.r) !== null || (s.c || '').trim()); })) return true;
@@ -685,7 +1117,7 @@ function renderHoje() {
   h += phaseCard(ph);
   h += treinoCard(iso, r, ph, dia);
   h += '<div class="grid2">' + corpoCard(iso, r) + aguaCard(iso, r) + '</div>';
-  h += refeicoesCard(iso, r);
+  h += alimentacaoCard(iso, r);
   h += notasCard(iso, r);
   return h;
 }
@@ -786,15 +1218,6 @@ function aguaCard(iso, r) {
     '<div class="btn-row"><button class="btn primary" data-act="agua" data-v="250">+250 ml</button><button class="btn primary" data-act="agua" data-v="500">+500 ml</button><button class="btn" data-act="agua" data-v="-250" aria-label="Remover 250 ml">−250</button></div>' +
     '<p class="tiny muted" style="margin:10px 0 0">A meta começa em ' + fmtInt(S.settings.aguaInicial) + ' ml e sobe ' + fmtInt(S.settings.aguaPasso) + ' ml a cada ' + S.settings.aguaDias + ' dias até ' + fmtInt(S.settings.aguaMeta) + ' ml.</p></div>';
 }
-function refeicoesCard(iso, r) {
-  var list = S.settings.refeicoes, h = '<div class="card"><div class="card-h"><h2>Refeições</h2><span class="sub" id="kcalInfo">' + kcalText(r) + '</span></div><div class="checks">';
-  list.forEach(function (m, i) {
-    var on = r.refeicoes && r.refeicoes[i];
-    h += '<label class="check' + (on ? ' on' : '') + '"><input type="checkbox" data-act="refeicao" data-i="' + i + '"' + (on ? ' checked' : '') + '><span style="flex:1">' + esc(m.nome) + '</span><span class="tiny muted">≈ ' + fmtInt(m.kcal) + ' kcal</span></label>';
-  });
-  return h + '</div><p class="tiny muted" style="margin:10px 0 0">Calorias são estimativas do cardápio. Ajuste os valores em Ajustes.</p></div>';
-}
-function kcalText(r) { var k = kcalOf(r); return k.n + ' de ' + S.settings.refeicoes.length + ' · ≈ ' + fmtInt(k.kcal) + ' de ' + fmtInt(S.settings.kcalMeta) + ' kcal'; }
 function notasCard(iso, r) {
   return '<div class="card"><div class="card-h"><h2>Notas do dia</h2></div>' +
     '<textarea data-act="notas" placeholder="Como foi o treino? Dores, vitórias, o que melhorar…">' + esc(r.notas || '') + '</textarea>' +
@@ -884,11 +1307,11 @@ function renderPainel() {
     else { prev = 'Sem previsão'; prevS = 'Ritmo atual de ' + signed(wk, 2) + ' kg/semana'; }
   }
   var str = streakInfo(), c28 = constancia(28);
-  var agua7 = [], ref7 = [], kcal7 = [], sono7 = [];
+  var agua7 = [], ref7 = [], kcal7 = [], prot7 = [], sono7 = [];
   for (var j = 0; j < 7; j++) {
     var dd = addDays(t, -j), rr = S.days[dd]; if (!rr) continue;
     if ((rr.agua || 0) > 0) agua7.push(rr.agua);
-    var k = kcalOf(rr); if (k.n > 0) { ref7.push(k.n); kcal7.push(k.kcal); }
+    var k = nutriOf(rr); if (k.n > 0) { ref7.push(k.n); kcal7.push(k.kcal); } if (k.logged) prot7.push(k.p);
     var so = parseNum(rr.sono); if (so !== null) sono7.push(so);
   }
   function avg(a) { return a.length ? a.reduce(function (x, y) { return x + y; }, 0) / a.length : null; }
@@ -904,12 +1327,18 @@ function renderPainel() {
     kpi('Constância (28 dias)', c28.pct === null ? '—' : c28.pct + '%', c28.planned ? c28.done + ' ' + plural(c28.done, 'feito', 'feitos') + ' de ' + c28.planned + ' planejados' : 'O plano começa em ' + fmtD(st.startDate)) +
     kpi('Esta semana', wkPlan ? wkDone + ' de ' + wkPlan : wkDone + ' ' + plural(wkDone, 'treino', 'treinos'), wkPlan ? 'Treinos concluídos (seg a dom)' : 'Sem treinos planejados ainda') +
     kpi('Água (média 7 dias)', avg(agua7) === null ? '—' : fmtInt(avg(agua7)) + ' ml', 'Meta de hoje: ' + fmtInt(waterGoal(t)) + ' ml') +
-    kpi('Refeições (média 7 dias)', avg(ref7) === null ? '—' : fmtNum(avg(ref7), 1) + ' de ' + st.refeicoes.length, avg(kcal7) === null ? 'Marque em Hoje' : '≈ ' + fmtInt(avg(kcal7)) + ' kcal por dia') +
+    kpi('Calorias (média 7 dias)', avg(kcal7) === null ? '—' : fmtInt(avg(kcal7)) + ' kcal', 'Meta: ' + fmtInt(st.kcalMeta) + ' kcal por dia') +
+    kpi('Proteína (média 7 dias)', avg(prot7) === null ? '—' : fmtInt(avg(prot7)) + ' g', 'Meta: ' + fmtInt(st.protMeta) + ' g por dia') +
     kpi('Sono (média 7 dias)', avg(sono7) === null ? '—' : fmtNum(avg(sono7), 1) + ' h', 'Ideal: 7 a 9 h') +
     '</div>';
+  var adv = dietAdvice();
+  h += '<div class="card"><div class="card-h"><div><h2>Ajuste das calorias</h2><div class="sub">Pela balança: média de peso das últimas semanas</div></div></div><div class="status-line ' + adv.cls + '">' + esc(adv.txt) + '</div>' +
+    (adv.act ? '<div style="margin-top:10px"><button class="btn primary" data-act="diet-apply" data-v="' + adv.act + '">' + (adv.act > 0 ? 'Aplicar +' : 'Aplicar −') + Math.abs(adv.act) + ' kcal (meta vai para ' + fmtInt(st.kcalMeta + adv.act) + ')</button></div>' : '') +
+    (adv.avgK !== null ? '<p class="tiny muted" style="margin:8px 0 0">Média registrada nos últimos 7 dias (' + adv.nK + ' ' + plural(adv.nK, 'dia', 'dias') + ' com refeições detalhadas): ' + fmtInt(adv.avgK) + ' kcal e ' + fmtInt(adv.avgP) + ' g de proteína.</p>' : '') + '</div>';
   h += chartCard('ch-peso', 'Peso', 'Pesagens, média de 7 dias e meta');
   h += chartCard('ch-treinos', 'Treinos por semana', 'Concluídos e meta da fase (linha tracejada)');
-  h += '<div class="grid2">' + chartCard('ch-agua', 'Água por dia (ml)', 'Últimos 14 dias e meta') + chartCard('ch-ref', 'Refeições por dia', 'Últimos 14 dias') + '</div>';
+  h += '<div class="grid2">' + chartCard('ch-kcal', 'Calorias por dia', 'Últimos 14 dias e meta') + chartCard('ch-prot', 'Proteína por dia (g)', 'Últimos 14 dias e meta') + '</div>';
+  h += '<div class="grid2">' + chartCard('ch-agua', 'Água por dia (ml)', 'Últimos 14 dias e meta') + '<div></div></div>';
   h += '<div class="grid2">' + chartCard('ch-sono', 'Sono (horas)', 'No período escolhido') + chartCard('ch-energia', 'Energia (1 a 5)', 'No período escolhido') + '</div>';
   return h;
 }
@@ -951,16 +1380,19 @@ function drawPainel() {
     trows.push([lab + ' · ' + fmtD(ws), String(cnt), String(target)]);
   }
   barChart('ch-treinos', { bars: bars, height: 200, dec: 0 }, { head: ['Semana', 'Feitos', 'Meta'], rows: trows.reverse() });
-  var ab = [], arows = [], rb = [], rrows = [];
+  var ab = [], arows = [], rb = [], pb = [], rrows = [];
   for (var j = 13; j >= 0; j--) {
-    var dj = addDays(t, -j), rj = S.days[dj] || {}, g = waterGoal(dj), kc = kcalOf(rj);
+    var dj = addDays(t, -j), rj = S.days[dj] || {}, g = waterGoal(dj), kc = nutriOf(rj);
     ab.push({ label: fmtD(dj), value: rj.agua || 0, target: g, tip: fmtD(dj) + ': ' + fmtInt(rj.agua || 0) + ' de ' + fmtInt(g) + ' ml' });
     arows.push([fmtDY(dj), fmtInt(rj.agua || 0), fmtInt(g)]);
-    rb.push({ label: fmtD(dj), value: kc.n, target: S.settings.refeicoes.length, tip: fmtD(dj) + ': ' + kc.n + ' refeições · ≈ ' + fmtInt(kc.kcal) + ' kcal' });
-    rrows.push([fmtDY(dj), String(kc.n), fmtInt(kc.kcal)]);
+    rb.push({ label: fmtD(dj), value: kc.kcal, target: S.settings.kcalMeta, tip: fmtD(dj) + ': ' + fmtInt(kc.kcal) + ' kcal' + (kc.est ? ' (≈ ' + fmtInt(kc.est) + ' estimadas)' : '') });
+    pb.push({ label: fmtD(dj), value: kc.p, target: S.settings.protMeta, tip: fmtD(dj) + ': ' + fmtInt(kc.p) + ' g de proteína' + (kc.logged ? '' : ' (sem refeições detalhadas)') });
+    rrows.push([fmtDY(dj), fmtInt(kc.kcal), fmtInt(kc.p), kc.est ? fmtInt(kc.est) : '—']);
   }
   barChart('ch-agua', { bars: ab, height: 180, dec: 0, unit: ' ml' }, { head: ['Data', 'Água (ml)', 'Meta (ml)'], rows: arows.reverse() });
-  barChart('ch-ref', { bars: rb, height: 180, dec: 0 }, { head: ['Data', 'Refeições', '≈ kcal'], rows: rrows.reverse() });
+  var rrowsR = rrows.slice().reverse();
+  barChart('ch-kcal', { bars: rb, height: 180, dec: 0, unit: ' kcal' }, { head: ['Data', 'kcal', 'Proteína (g)', 'Estimadas'], rows: rrowsR });
+  barChart('ch-prot', { bars: pb, height: 180, dec: 0, unit: ' g' }, { head: ['Data', 'kcal', 'Proteína (g)', 'Estimadas'], rows: rrowsR });
   var so = [], en = [], srows = [];
   for (var z = 0; z <= n; z++) {
     var dz = addDays(from, z), rz = S.days[dz]; if (!rz) continue;
@@ -1176,7 +1608,7 @@ function renderHist() {
     if (r.treino && r.treino.feito) bits.push('✓ treino');
     if (parseNum(r.peso) !== null) bits.push(fmtNum(parseNum(r.peso), 1) + ' kg');
     if (r.agua) bits.push(fmtInt(r.agua) + ' ml');
-    var k = kcalOf(r); if (k.n) bits.push(k.n + ' refeições');
+    var k = nutriOf(r); if (k.n) bits.push(fmtInt(k.kcal) + ' kcal' + (k.logged ? ' · ' + fmtInt(k.p) + ' g prot' : ''));
     if (parseNum(r.sono) !== null) bits.push(fmtNum(parseNum(r.sono), 1) + ' h de sono');
     return '<div class="list-item"><div class="grow"><b>' + fmtLong(iso) + '</b><div class="tiny muted">' + esc(bits.join(' · ') || 'notas') + '</div></div><button class="btn sm" data-act="open-day" data-d="' + iso + '">Abrir</button></div>';
   }).join('') : '<div class="empty">Sem registros neste mês.</div>') + '</div>';
@@ -1302,12 +1734,16 @@ function renderAjustes() {
   h += '<div class="section-title">Metas e datas</div><div class="card">' +
     '<div class="fields">' + setInput('startDate', 'Início do plano', st.startDate, 'date') + setInput('liberacao', 'Liberação médica', st.liberacao, 'date') + '</div>' +
     '<p class="tiny muted" style="margin:-4px 0 10px">A semana 3 começa na segunda-feira seguinte à liberação, depois de cumpridas as semanas 1 e 2.</p>' +
-    '<div class="fields">' + setInput('pesoInicial', 'Peso inicial (kg)', st.pesoInicial) + setInput('meta', 'Meta (kg)', st.meta) + setInput('ganho', 'Ganho por semana (kg)', st.ganho) + setInput('kcalMeta', 'Calorias por dia (meta)', st.kcalMeta) + setInput('altura', 'Altura (cm)', st.altura) + setInput('idade', 'Idade', st.idade) + '</div></div>';
+    '<div class="fields">' + setInput('pesoInicial', 'Peso inicial (kg)', st.pesoInicial) + setInput('meta', 'Meta (kg)', st.meta) + setInput('ganho', 'Ganho por semana (kg)', st.ganho) + setInput('altura', 'Altura (cm)', st.altura) + setInput('idade', 'Idade', st.idade) + '</div></div>';
 
+  h += '<div class="section-title">Nutrição</div><div class="card"><div class="fields">' + setInput('kcalMeta', 'Calorias por dia', st.kcalMeta) + setInput('protMeta', 'Proteína (g por dia)', st.protMeta) + setInput('gordMeta', 'Gordura (g por dia)', st.gordMeta) + '<label class="f">Carboidrato (calculado)<input value="' + fmtInt(carbMeta()) + ' g" disabled></label></div>' +
+    '<p class="tiny muted" style="margin:0">Proteína: 1,6 a 2,2 g por kg de peso. O carboidrato completa as calorias. As metas de cada refeição seguem a divisão das kcal planejadas abaixo, em Refeições.</p></div>';
+  h += '<div class="section-title">Meus alimentos</div><div class="card">' + ((S.foods.custom || []).length ? S.foods.custom.map(function (c) { return '<div class="list-item"><div class="grow"><b>' + esc(c.nome) + '</b><div class="tiny muted">' + fmtInt(c.kcal) + ' kcal · P ' + fmtNum(c.p, 1) + ' · C ' + fmtNum(c.c, 1) + ' · G ' + fmtNum(c.g, 1) + ' por 100 g</div></div><button class="mini-x" data-act="custom-del" data-id="' + esc(c.id) + '" aria-label="Excluir">✕</button></div>'; }).join('') : '<p class="small muted" style="margin:0">Nenhum ainda. Crie ao registrar uma refeição, quando o app não reconhecer um alimento.</p>') +
+    '<div class="kv" style="margin-top:8px"><span>Nomes aprendidos</span><b>' + Object.keys(S.foods.aliases || {}).length + '</b></div>' + (Object.keys(S.foods.aliases || {}).length ? '<button class="btn sm" data-act="aliases-clear">Esquecer nomes aprendidos</button>' : '') + '</div>';
   h += '<div class="section-title">Água</div><div class="card"><div class="fields">' + setInput('aguaInicial', 'Meta inicial (ml)', st.aguaInicial) + setInput('aguaMeta', 'Meta final (ml)', st.aguaMeta) + setInput('aguaPasso', 'Aumento (ml)', st.aguaPasso) + setInput('aguaDias', 'A cada quantos dias', st.aguaDias) + '</div></div>';
 
   h += '<div class="section-title">Refeições</div><div class="card">' + st.refeicoes.map(function (m, i) {
-    return '<div class="fields" style="grid-template-columns:2fr 1fr"><label class="f">Refeição ' + (i + 1) + '<input data-act="meal" data-i="' + i + '" data-k="nome" value="' + esc(m.nome) + '"></label><label class="f">kcal<input data-act="meal" data-i="' + i + '" data-k="kcal" inputmode="numeric" value="' + esc(m.kcal) + '"></label></div>';
+    return '<div class="fields" style="grid-template-columns:2fr 1fr"><label class="f">Refeição ' + (i + 1) + '<input data-act="meal" data-i="' + i + '" data-k="nome" value="' + esc(m.nome) + '"></label><label class="f">kcal planejadas<input data-act="meal" data-i="' + i + '" data-k="kcal" inputmode="numeric" value="' + esc(m.kcal) + '"></label></div>';
   }).join('') + '<div class="btn-row"><button class="btn sm" data-act="meal-add">+ Refeição</button>' + (st.refeicoes.length > 1 ? '<button class="btn sm danger" data-act="meal-del">Remover a última</button>' : '') + '</div></div>';
 
   h += '<div class="section-title">Aparência</div><div class="card"><div class="seg" style="margin:0">' + [['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Escuro']].map(function (o) { return '<button data-act="theme" data-v="' + o[0] + '" class="' + (st.tema === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div></div>';
@@ -1322,7 +1758,7 @@ function setInput(key, label, val, type) {
   return '<label class="f">' + label + '<input data-act="setting" data-key="' + key + '" ' + (type === 'date' ? 'type="date"' : 'inputmode="decimal"') + ' value="' + esc(val === null || val === undefined ? '' : (type === 'date' ? val : String(val).replace('.', ','))) + '"></label>';
 }
 var SETTING_RULES = {
-  pesoInicial: [30, 250], meta: [30, 250], ganho: [0, 2], kcalMeta: [1000, 8000], altura: [100, 250], idade: [10, 100],
+  pesoInicial: [30, 250], meta: [30, 250], ganho: [0, 2], kcalMeta: [1000, 8000], protMeta: [30, 400], gordMeta: [20, 300], altura: [100, 250], idade: [10, 100],
   aguaInicial: [250, 8000], aguaMeta: [250, 8000], aguaPasso: [0, 2000], aguaDias: [1, 30]
 };
 function persistText() { return persisted === null ? 'verificando…' : persisted ? 'sim ✓' : 'não garantido (instale o app)'; }
@@ -1430,6 +1866,7 @@ function mergeStates(a, b) {
   out.tests = Object.keys(tmap).map(function (k) { return tmap[k]; });
   Object.keys(b.weekly || {}).forEach(function (k) { var cur = out.weekly[k], w = b.weekly[k]; if (!cur || (w.updatedAt || '') > (cur.updatedAt || '')) out.weekly[k] = clone(w); });
   if ((b.plan.updatedAt || '') > (a.plan.updatedAt || '')) out.plan = clone(b.plan);
+  if (((b.foods && b.foods.updatedAt) || '') > ((a.foods && a.foods.updatedAt) || '')) out.foods = clone(b.foods);
   if ((b.settings.updatedAt || '') > (a.settings.updatedAt || '')) out.settings = clone(b.settings);
   out.deleted = { days: delD, tests: delT };
   return normalize(out);
@@ -1624,6 +2061,20 @@ document.addEventListener('click', function (e) {
           applyTheme(); touch(); return flush(); }).then(function () { toast('Dados apagados.'); view = 'hoje'; goDate(todayISO()); });
         return true;
       } }]); break;
+    case 'food-add': addFoodText(+ds.i); break;
+    case 'food-mic': startDictation(+ds.i); break;
+    case 'food-del':
+      updateDay(curDate, function () { var f = findItem(+ds.i, ds.id); if (f) f.arr.splice(f.k, 1); }); openMeals[curDate + ':' + ds.i] = true; render(true); break;
+    case 'food-edit': openFoodEdit(+ds.i, ds.id); break;
+    case 'food-fix': (function () { var f = findItem(+ds.i, ds.id); openFoodSearch(+ds.i, ds.id, f ? f.it.key || f.it.txt : ''); })(); break;
+    case 'fav-open': openFavorites(+ds.i); break;
+    case 'fav-save': saveFavorite(+ds.i); break;
+    case 'diet-apply':
+      (function (v) { var nv = clamp(S.settings.kcalMeta + v, 1000, 8000); confirmBox('Mudar a meta de calorias de ' + fmtInt(S.settings.kcalMeta) + ' para ' + fmtInt(nv) + ' kcal por dia?', 'Mudar meta').then(function (ok) { if (!ok) return; S.settings.kcalMeta = nv; S.settings.updatedAt = nowStamp(); touch(); render(true); toast('Meta de calorias: ' + fmtInt(nv) + ' kcal.'); }); })(+ds.v); break;
+    case 'custom-del':
+      confirmBox('Excluir este alimento? O que já foi registrado com ele continua salvo.', 'Excluir', true).then(function (ok) { if (!ok) return; S.foods.custom = S.foods.custom.filter(function (c) { return c.id !== ds.id; }); Object.keys(S.foods.aliases).forEach(function (k) { if (S.foods.aliases[k].f === ds.id) delete S.foods.aliases[k]; }); S.foods.updatedAt = nowStamp(); touch(); render(true); }); break;
+    case 'aliases-clear':
+      confirmBox('Esquecer os nomes que o app aprendeu? Os registros continuam salvos.', 'Esquecer', true).then(function (ok) { if (!ok) return; S.foods.aliases = {}; S.foods.updatedAt = nowStamp(); touch(); render(true); }); break;
     case 'sw-update': if (swWaiting) { flush().then(function () { reloading = true; swWaiting.postMessage({ type: 'SKIP_WAITING' }); }); } break;
   }
 });
@@ -1671,7 +2122,7 @@ document.addEventListener('change', function (e) {
     if (act === 'feito' && el.checked) toast('Treino concluído. Mais um passo rumo aos 90! 💪');
   } else if (act === 'refeicao') {
     updateDay(curDate, function (r) { if (!Array.isArray(r.refeicoes)) r.refeicoes = []; r.refeicoes[+el.dataset.i] = el.checked; });
-    el.closest('.check').classList.toggle('on', el.checked); document.getElementById('kcalInfo').textContent = kcalText(S.days[curDate]);
+    openMeals[curDate + ':' + el.dataset.i] = true; render(true);
   } else if (act === 'weekly') {
     S.weekly[el.dataset.key] = { done: el.checked, updatedAt: nowStamp() }; touch(); el.closest('.check').classList.toggle('on', el.checked);
   } else if (act === 'wakelock') { setWake(el.checked); }
@@ -1692,6 +2143,7 @@ document.addEventListener('change', function (e) {
   }
 });
 
+document.addEventListener('toggle', function (e) { var d = e.target; if (d && d.classList && d.classList.contains('meal')) openMeals[curDate + ':' + d.dataset.meal] = d.open; }, true);
 window.addEventListener('pagehide', function () { flush(); });
 document.addEventListener('visibilitychange', function () {
   if (document.visibilityState === 'hidden') { flush(); return; }
@@ -1745,7 +2197,7 @@ loadState().then(function (st) {
   console.error(e);
   main().innerHTML = '<div class="banner bad"><span class="b-ic">!</span><div class="b-body">Não foi possível abrir os dados: ' + esc(e.message) + '</div></div>';
 });
-window.__rumo90 = { get state() { return S; }, flush: function () { return flush(); }, save: function () { dirty = true; return flush(); }, remote: Remote, mergeStates: function (a, b) { return mergeStates(normalize(a), normalize(b)); }, phaseFor: function (d) { return phaseFor(d); }, setsFor: setsFor, waterGoal: function (d) { return waterGoal(d); }, metaPeso: function (d) { return metaPeso(d); } };
+window.__rumo90 = { get state() { return S; }, flush: function () { return flush(); }, save: function () { dirty = true; return flush(); }, remote: Remote, parseFoodText: function (t) { return parseFoodText(t); }, nutriOf: function (r) { return nutriOf(r); }, mealTarget: function (i) { return mealTarget(i); }, mergeStates: function (a, b) { return mergeStates(normalize(a), normalize(b)); }, phaseFor: function (d) { return phaseFor(d); }, setsFor: setsFor, waterGoal: function (d) { return waterGoal(d); }, metaPeso: function (d) { return metaPeso(d); } };
 })();
 </script>
 </body>

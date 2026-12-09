@@ -1,6 +1,6 @@
 /* Rumo aos 90 — service worker: deixa o app funcionando offline.
    Os seus dados NÃO ficam aqui: ficam no armazenamento do navegador (IndexedDB + localStorage). */
-const CACHE = 'rumo90-1.0.0-f848087332';
+const CACHE = 'rumo90-1.1.0-619b368c92';
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png"];
 
 self.addEventListener('install', (event) => {
