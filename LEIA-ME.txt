@@ -1,0 +1,60 @@
+RUMO AOS 90 — app de treino e físico (PWA)
+==========================================
+
+O QUE TEM NESTA PASTA
+- index.html ............ o app inteiro (telas, gráficos e plano de treino)
+- sw.js ................. faz o app abrir sem internet
+- manifest.webmanifest .. nome, ícone e cores para instalar no celular
+- icons/ ................ ícones do app
+
+ONDE FICAM OS SEUS DADOS
+Só no aparelho, no armazenamento do navegador (IndexedDB, com cópia no
+localStorage). Nada vai para a internet. O app também guarda sozinho uma
+cópia por dia (últimos 7 dias), que pode ser restaurada em Ajustes.
+
+Celular e PC têm dados separados. Para juntar: em um aparelho, Ajustes >
+Compartilhar backup (ou Baixar arquivo); no outro, Ajustes > Importar
+arquivo > "Juntar". Nada se perde: em cada dia vale o registro mais recente.
+
+COMO PUBLICAR (necessário para instalar no celular)
+Um PWA só pode ser instalado a partir de um endereço https. Opções gratuitas:
+
+1) GitHub Pages
+   - Crie um repositório (ex.: rumo90) e envie TODOS os arquivos desta pasta
+     para a raiz dele (index.html na raiz, com a pasta icons junto).
+   - No repositório: Settings > Pages > Source: "Deploy from a branch",
+     Branch: main, pasta / (root) > Save.
+   - Em 1 ou 2 minutos o app fica em https://SEU-USUARIO.github.io/rumo90/
+
+2) Netlify ou Vercel
+   - Arraste esta pasta para o painel de deploy (Netlify: app.netlify.com/drop)
+     ou importe o repositório. Eles entregam um endereço https na hora.
+
+COMO INSTALAR
+- iPhone: abra o endereço no Safari > botão Compartilhar > "Adicionar à
+  Tela de Início". IMPORTANTE: no iPhone o app instalado tem armazenamento
+  separado do Safari. Use sempre pelo ícone. Se registrou algo no Safari antes,
+  faça backup lá e importe dentro do app instalado.
+- Android: abra no Chrome > menu ⋮ > "Instalar app".
+- PC: Chrome ou Edge > ícone de instalar na barra de endereço.
+
+Depois de instalado, abra o app uma vez com internet. A partir daí ele
+funciona offline.
+
+ATUALIZAÇÕES
+Se você publicar uma versão nova no mesmo endereço, o app mostra "Nova versão
+disponível". Os dados não são afetados pela atualização.
+
+DICAS PARA NÃO PERDER DADOS
+- Instale o app (navegadores protegem mais os dados de apps instalados).
+- Faça um backup por semana (o app lembra você) e guarde fora do aparelho:
+  e-mail, Drive, WhatsApp para você mesmo.
+- Não use "limpar dados do site" ou "limpar histórico e dados" para este
+  endereço sem antes fazer backup.
+- Não troque o endereço do app: cada endereço tem dados separados.
+
+TESTAR NO COMPUTADOR SEM PUBLICAR
+Abra um terminal nesta pasta e rode:  python -m http.server 8080
+Depois acesse http://localhost:8080 no navegador.
+(Abrir o index.html direto com dois cliques também funciona, mas sem o modo
+offline.)
