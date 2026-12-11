@@ -42,8 +42,33 @@ Depois de instalado, abra o app uma vez com internet. A partir daí ele
 funciona offline.
 
 ATUALIZAÇÕES
-Se você publicar uma versão nova no mesmo endereço, o app mostra "Nova versão
-disponível". Os dados não são afetados pela atualização.
+Ao publicar uma versão nova no mesmo endereço, o app busca a página nova
+sempre que há internet e se atualiza sozinho ao abrir (se você estiver
+digitando, mostra "Atualizar agora"). Os dados não são afetados.
+Antes de mudar o formato dos dados, o app guarda uma cópia intacta dos dados
+antigos ("Antes da atualização do app", em Ajustes > Cópias automáticas),
+que pode ser restaurada a qualquer momento.
+
+NOVIDADES DA VERSÃO 2.0
+- Água: botões de 150, 250, 350, 500 e 750 ml, qualquer valor digitado,
+  lista do dia com editar e excluir.
+- Comida: ml é guardado como ml (com densidade para calcular a nutrição),
+  alimento manual com kcal e macros, correção manual, valores estimados
+  marcados, repetir refeição de ontem e histórico de 3 semanas.
+- "Adaptar treino de hoje": escolha o equipamento (só corpo, mochila,
+  halteres, completo), disposição, tempo e dor. O app troca exercícios
+  mantendo músculo e padrão de movimento, sem exercícios de impacto, e
+  registra no dia o que foi trocado e por quê.
+- Rotina flexível: fazer o treino de outro dia, treinar no descanso,
+  adiar, descanso por recuperação e treinos extras. Dia sem registro não
+  conta como falha; a constância é medida por semana.
+- Evolução: medidas corporais, fotos (ficam só no aparelho e vão no
+  arquivo de backup), peso por semana, comparação entre duas datas e
+  leitura que não confunde ganho de peso com músculo.
+- Painel: resumo semanal, trajetória até 90 kg e alertas baseados só nos
+  seus registros.
+- Backup: o arquivo baixado ou compartilhado inclui as fotos. O texto
+  copiado não inclui fotos.
 
 DICAS PARA NÃO PERDER DADOS
 - Instale o app (navegadores protegem mais os dados de apps instalados).
